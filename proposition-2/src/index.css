@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html.text-scale-sm {
+    font-size: 14.5px;
+  }
+
+  html.text-scale-md {
+    font-size: 16px;
+  }
+
+  html.text-scale-lg {
+    font-size: 18px;
+  }
+
+  html.high-contrast body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  html.high-contrast a,
+  html.high-contrast button {
+    outline-color: #000000;
+  }
+}
+
+/* Motif géométrique marocain discret inspiré du zellige (SVG inline data-free CSS) */
+.tgr-zellige-accent {
+  background-image:
+    linear-gradient(135deg, rgba(201, 151, 62, 0.08) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(201, 151, 62, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(14, 77, 59, 0.05) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(14, 77, 59, 0.05) 25%, transparent 25%);
+  background-position: 16px 0, 16px 0, 0 0, 0 0;
+  background-size: 32px 32px;
+  background-repeat: repeat;
+}

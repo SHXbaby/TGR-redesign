@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html.text-scale-sm {
+    font-size: 14.5px;
+  }
+
+  html.text-scale-md {
+    font-size: 16px;
+  }
+
+  html.text-scale-lg {
+    font-size: 18px;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle Moroccan geometric border accent (pure CSS, zero external images) */
+.tgr-geo-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #b8532a 0px,
+    #b8532a 24px,
+    #0f2537 24px,
+    #0f2537 32px,
+    #c9973e 32px,
+    #c9973e 36px,
+    #0f2537 36px,
+    #0f2537 44px
+  );
+}
