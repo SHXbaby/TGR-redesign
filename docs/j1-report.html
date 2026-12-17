@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J1 — Analyse UX/UI &amp; Plan de Refonte du Portail TGR (A4)</title>
+  <title>J1 — Analyse UX/UI &amp; Plan de Refonte TGR (A4 Minimaliste)</title>
   <style>
     @page {
       size: A4 portrait;
@@ -16,11 +16,11 @@
 
     body {
       margin: 0;
-      padding: 24px 0;
-      background: #e7e5df;
-      color: #17202a;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      font-size: 9.8pt;
+      font-size: 9.4pt;
       line-height: 1.5;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -29,10 +29,9 @@
     .a4-page {
       width: 210mm;
       height: 297mm;
-      margin: 0 auto 20px auto;
-      padding: 15mm 16mm 14mm 16mm;
+      margin: 0 auto;
+      padding: 16mm 17mm 15mm 17mm;
       background: #ffffff;
-      box-shadow: 0 6px 24px rgba(15, 37, 55, 0.12);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -42,47 +41,25 @@
     }
 
     .a4-page:last-child {
-      margin-bottom: 0;
       page-break-after: auto;
       break-after: auto;
     }
 
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .a4-page {
-        margin: 0;
-        box-shadow: none;
-      }
-    }
-
+    /* En-tête et pied de page strictement noir/blanc */
     .page-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       padding-bottom: 7px;
-      border-bottom: 1px solid #dcd9d0;
-      font-size: 8.2pt;
-      color: #5b6770;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #111111;
+      font-size: 8pt;
+      color: #111111;
     }
 
     .page-header strong {
-      color: #0f2537;
-      font-size: 9.2pt;
-    }
-
-    .geo-strip {
-      height: 3.5px;
-      margin: 0 0 14px 0;
-      background: repeating-linear-gradient(
-        90deg,
-        #b8532a 0px, #b8532a 24px,
-        #0f2537 24px, #0f2537 32px,
-        #c9973e 32px, #c9973e 36px,
-        #0f2537 36px, #0f2537 44px
-      );
+      font-size: 9pt;
+      font-weight: 700;
     }
 
     .page-body {
@@ -90,421 +67,297 @@
     }
 
     .page-footer {
-      padding-top: 8px;
-      border-top: 1px solid #dcd9d0;
+      padding-top: 7px;
+      border-top: 1px solid #d4d4d4;
       display: flex;
       justify-content: space-between;
-      font-size: 8pt;
-      color: #64707d;
+      font-size: 7.8pt;
+      color: #111111;
     }
 
+    /* Strictement 2 couleurs : Noir (#111111) + Bleu (#1D4ED8) — Zéro ombre, Zéro fond coloré */
     .kicker {
       font-size: 7.8pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #b8532a;
+      color: #1d4ed8;
       margin-bottom: 4px;
     }
 
     h1 {
-      font-family: Georgia, Cambria, serif;
-      font-size: 21pt;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       line-height: 1.15;
-      color: #0f2537;
+      color: #111111;
       margin: 0 0 12px 0;
     }
 
     h2 {
-      font-family: Georgia, Cambria, serif;
-      font-size: 13pt;
-      color: #0f2537;
+      font-size: 11.8pt;
+      font-weight: 700;
+      color: #111111;
       margin: 14px 0 7px 0;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e5e2da;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #111111;
     }
 
     h2:first-child {
       margin-top: 0;
     }
 
+    h2 .num {
+      color: #1d4ed8;
+      margin-right: 4px;
+    }
+
     h3 {
-      font-size: 9.8pt;
+      font-size: 9.6pt;
       font-weight: 700;
-      color: #0f2537;
+      color: #111111;
       margin: 0 0 4px 0;
     }
 
     p {
-      margin: 0 0 8px 0;
-      color: #2f3b47;
-      font-size: 9.3pt;
+      margin: 0 0 7px 0;
+      color: #111111;
+      font-size: 9pt;
     }
 
     ul {
-      margin: 4px 0 0 0;
+      margin: 3px 0 6px 0;
       padding-left: 16px;
     }
 
     li {
-      margin-bottom: 4px;
-      font-size: 9pt;
-      color: #2f3b47;
+      margin-bottom: 3.5px;
+      font-size: 8.8pt;
+      color: #111111;
     }
 
-    .meta-box {
-      background: #faf9f6;
-      border: 1px solid #e2dfd7;
-      border-radius: 3px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
+    .blue {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    /* Ligne de métadonnées minimaliste (sans fond) */
+    .meta-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 7px 0;
+      margin-bottom: 11px;
     }
 
-    .meta-row span {
+    .meta-cell span {
       display: block;
-      font-size: 7.2pt;
+      font-size: 7pt;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #64707d;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      font-weight: 600;
     }
 
-    .meta-row strong {
-      font-size: 9.2pt;
-      color: #0f2537;
+    .meta-cell strong {
+      font-size: 8.5pt;
+      color: #111111;
+      font-weight: 600;
     }
 
-    .notice-box {
-      background: #fdf2ec;
-      border: 1px solid #f2d3c2;
-      border-left: 3.5px solid #b8532a;
-      border-radius: 3px;
-      padding: 8px 12px;
-      font-size: 8.6pt;
-      color: #4a2413;
-      margin-bottom: 12px;
-    }
-
-    .stack-block {
-      border: 1px solid #dcd9d0;
-      border-left: 3.5px solid #0f2537;
-      border-radius: 3px;
-      padding: 9px 12px;
-      margin-bottom: 8px;
+    /* Note en bleu : purement blanche, uniquement bordure gauche bleue et titre bleu */
+    .note {
+      border-left: 2.5px solid #1d4ed8;
+      padding: 2px 0 2px 11px;
+      margin: 8px 0 11px 0;
       background: #ffffff;
     }
 
-    .stack-block.keep { border-left-color: #166534; background: #f8fcf9; }
-    .stack-block.remove { border-left-color: #b91c1c; background: #fef8f8; }
-    .stack-block.add { border-left-color: #0f2537; background: #f7f9fc; }
-    .stack-block.sensitive {
-      border-color: #e6d6b5;
-      border-left: 3.5px solid #c9973e;
-      background: #fffdf7;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 7pt;
+    .note-label {
+      display: block;
+      font-size: 7.6pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 1.5px 6px;
-      border-radius: 2px;
-      margin-bottom: 4px;
-      color: #ffffff;
-      background: #0f2537;
+      color: #1d4ed8;
+      margin-bottom: 2px;
     }
 
-    .badge.green { background: #166534; }
-    .badge.red { background: #b91c1c; }
-    .badge.gold { background: #9a6b16; }
+    .note p {
+      margin: 0;
+      font-size: 8.7pt;
+    }
 
-    .design-card {
-      border: 1.5px solid #dcd9d0;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 11px;
+    /* Blocs visuels + légendes */
+    .audit-split {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 14px;
+      align-items: start;
+      margin: 8px 0 10px 0;
+    }
+
+    .figure {
+      margin: 0;
+      border: 1px solid #d4d4d4;
+      padding: 5px;
       background: #ffffff;
     }
 
-    .design-card-head {
-      padding: 9px 14px;
-      color: #ffffff;
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #e5e5e5;
     }
 
-    .design-card.p1 .design-card-head {
-      background: #0f2537;
-      border-bottom: 3px solid #b8532a;
+    .figure figcaption {
+      margin-top: 5px;
+      font-size: 7.7pt;
+      color: #111111;
+      line-height: 1.35;
     }
 
-    .design-card.p2 .design-card-head {
-      background: #0e4d3b;
-      border-bottom: 3px solid #c9973e;
+    .figure figcaption strong {
+      color: #1d4ed8;
     }
 
-    .design-card-head .sub {
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
-    }
-
-    .design-card-head h3 {
-      font-family: Georgia, serif;
-      font-size: 12pt;
-      color: #ffffff;
-      margin: 2px 0 0 0;
-    }
-
-    .design-card-body {
-      padding: 10px 14px;
-    }
-
-    .swatches {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 7px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #eceae4;
-      font-size: 8pt;
-      color: #52606d;
-    }
-
-    .swatch {
-      width: 20px;
-      height: 12px;
-      border-radius: 2px;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      display: inline-block;
-    }
-
+    /* Tableaux sans aucun fond coloré */
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 6px 0 10px 0;
-      font-size: 8.6pt;
+      font-size: 8.4pt;
+      background: #ffffff;
     }
 
     th, td {
-      border: 1px solid #dcd9d0;
-      padding: 6px 8px;
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 6px 7px;
       text-align: left;
       vertical-align: top;
+      background: #ffffff;
     }
 
     th {
-      background: #0f2537;
-      color: #ffffff;
-      font-size: 7.8pt;
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      font-size: 7.6pt;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      color: #111111;
     }
 
-    tr:nth-child(even) td {
-      background: #faf9f6;
+    .concept-section {
+      margin-bottom: 12px;
+    }
+
+    .concept-img {
+      width: 100%;
+      max-height: 92mm;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      border: 1px solid #d4d4d4;
+    }
+
+    .bench-img {
+      width: 100%;
+      max-height: 76mm;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      border: 1px solid #d4d4d4;
     }
 
     code {
       font-family: Consolas, monospace;
-      font-size: 8.3pt;
-      background: #f2f0ea;
-      padding: 0 3px;
-      border-radius: 2px;
+      font-size: 8.2pt;
+      color: #1d4ed8;
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== PAGE 1 / 3 ==================== -->
+  <!-- ==================== PAGE 01 / 04 ==================== -->
   <section class="a4-page">
     <div>
       <div class="page-header">
         <strong>Wonderful &amp; Co</strong>
-        <span>SHADOWING / MISSION 01 · LIVRABLE J1</span>
+        <span>SHADOWING / MISSION 01 — ANALYSE UX/UI (J1)</span>
       </div>
-      <div class="geo-strip"></div>
     </div>
 
     <div class="page-body">
-      <div class="kicker">Analyse UX/UI · Périmètre Front-End React (2015 → 2026)</div>
+      <div class="kicker">Dossier d’analyse UX/UI · Front-End React 2026</div>
       <h1>Refonte front-end du portail TGR</h1>
 
-      <div class="meta-box">
-        <div class="meta-row">
+      <div class="meta-grid">
+        <div class="meta-cell">
           <span>Mentor</span>
           <strong>Jamal Saadoun</strong>
         </div>
-        <div class="meta-row">
+        <div class="meta-cell">
           <span>Stagiaire UX/UI</span>
           <strong>Souhaib El Abidi</strong>
         </div>
-        <div class="meta-row">
-          <span>Site de référence audité</span>
-          <strong>https://www.tgr.gov.ma/wps/portal</strong>
+        <div class="meta-cell">
+          <span>Site audité</span>
+          <strong>tgr.gov.ma/wps/portal</strong>
         </div>
-        <div class="meta-row">
-          <span>Stack technique</span>
-          <strong>React · Tailwind CSS · Vite (Front-end seul)</strong>
+        <div class="meta-cell">
+          <span>Stack</span>
+          <strong>React · Tailwind · Vite</strong>
         </div>
       </div>
 
-      <div class="notice-box">
-        <strong>Prototype non officiel - exercice interne :</strong> Simulation interne chez Wonderful &amp; Co. Aucun lien officiel avec la TGR, dépôt GitHub strictement <strong>privé</strong>, données fictives locales et aucun parcours réel de connexion ou de paiement.
+      <div class="note">
+        <span class="note-label">Note obligatoire — Prototype non officiel - exercice interne</span>
+        <p>Simulation privée réalisée chez Wonderful &amp; Co. Ce travail n’est pas affilié à la TGR, reste hébergé sur un dépôt GitHub <strong>privé</strong> sans mise en ligne publique, et utilise uniquement des données fictives locales.</p>
       </div>
 
-      <h2>01. Audit factuel du portail existant (TGRInternet2015)</h2>
-      <p>
-        Si les contenus du portail sont encore actualisés en 2026 (bulletins statistiques mensuels, délégations), l’interface repose sur un socle IBM WebSphere de 2015 créant de lourds blocages ergonomiques et techniques :
-      </p>
+      <h2><span class="num">01.</span>Audit visuel et technique du portail actuel (2015)</h2>
 
+      <div class="audit-split">
+        <figure class="figure">
+          <img src="assets/tgr-legacy-2015.png" alt="Capture réelle du portail actuel tgr.gov.ma montrant le débordement horizontal et les badges Adobe Flash" style="max-height: 112mm; object-fit: cover; object-position: top;" />
+          <figcaption>
+            <strong>Figure 1 — Capture réelle de tgr.gov.ma :</strong> débordement horizontal, menu coupé, sélecteur de profil caché et liens Adobe Flash Player.
+          </figcaption>
+        </figure>
+
+        <div>
+          <p>
+            Bien que le contenu soit mis à jour en 2026, le portail repose sur un thème IBM WebSphere 2015 (<code>TGRInternet2015</code>) inadapté aux usages actuels :
+          </p>
+          <ul>
+            <li><span class="blue">Largeur fixe 1 566 px (47 tableaux HTML) :</span> débordement horizontal (~443 px) sur ordinateur portable masquant Connexion Téléservices et FAQ ; aucune adaptation mobile.</li>
+            <li><span class="blue">0 titre sémantique (h1–h3) et 0 landmark HTML5 :</span> navigation clavier et lecteur d’écran non supportés.</li>
+            <li><span class="blue">31 / 35 images sans attribut alt :</span> bannières de services et coordonnées de Rabat figées en JPG ; <code>lang="en"</code> erroné sur du contenu français.</li>
+            <li><span class="blue">Surcharge et doublons :</span> 15+ bannières empilées à droite, Paiement et Avis dupliqués, liens Flash Player, dons Covid-19 et entrées <code>test</code> dans le plan du site.</li>
+            <li><span class="blue">7 profils masqués :</span> Contribuable, Entreprise, Fonctionnaire, Collectivité, Ordonnateur, DRH et Client banque TGR cachés dans un simple <code>&lt;select&gt;</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2><span class="num">02.</span>Arbitrages : conserver, supprimer, ajouter (2026)</h2>
       <table>
         <thead>
           <tr>
-            <th style="width: 24%;">Critère audité</th>
-            <th style="width: 24%;">Constat mesuré</th>
-            <th style="width: 52%;">Impact sur l’usager</th>
+            <th style="width: 33%;">À conserver</th>
+            <th style="width: 33%;">À supprimer / corriger</th>
+            <th style="width: 34%;">À ajouter (Front-End 2026)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Responsive &amp; Grille</strong></td>
-            <td><strong>47 tableaux HTML</strong><br />Largeur fixe 1 566 px</td>
-            <td>Débordement de ~443 px sur ordinateur portable (masquant Connexion Téléservices et FAQ) ; page non navigable sur mobile (375 px).</td>
-          </tr>
-          <tr>
-            <td><strong>Sémantique HTML5</strong></td>
-            <td><strong>0 titre (h1–h3)</strong><br /><strong>0 landmark</strong></td>
-            <td>Absence de <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> et <code>&lt;footer&gt;</code> ; repérage clavier et lecteur d’écran impossible.</td>
-          </tr>
-          <tr>
-            <td><strong>Accessibilité &amp; Langue</strong></td>
-            <td><strong>31 / 35 images sans alt</strong><br /><code>lang="en"</code> erroné</td>
-            <td>Bannières de services et coordonnées de Rabat figées en JPG ; boutons <code>&lt;div&gt;</code> ; sélecteur de langue vide.</td>
-          </tr>
-          <tr>
-            <td><strong>Dette &amp; Doublons</strong></td>
-            <td><strong>15+ bannières à droite</strong><br />Reliques © 2015</td>
-            <td>Paiement et Avis d’imposition dupliqués ; liens Adobe Flash Player, dons Covid-19, entrées <code>test</code> dans le plan du site.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>02. Ce qu’on garde, supprime et ajoute pour 2026</h2>
-
-      <div class="stack-block keep">
-        <span class="badge green">À conserver</span>
-        <ul>
-          <li><strong>Identité trilingue officielle</strong> (Arabe, Amazigh, Français) et posture sobre d’institution publique.</li>
-          <li><strong>Segmentation par profils</strong> (Citoyens, Entreprises, Fonctionnaires &amp; DRH, Collectivités &amp; Ordonnateurs).</li>
-          <li><strong>Accès rapides prioritaires :</strong> Paiement en ligne, Avis d’imposition, Quittances (en état démo clair), Bulletins mensuels, Charte Iltizam et coordonnées de Rabat.</li>
-        </ul>
-      </div>
-
-      <div class="stack-block remove">
-        <span class="badge red">À supprimer ou corriger</span>
-        <ul>
-          <li><strong>Reliques 2015 :</strong> Flash Player, Acrobat Reader, © 2015, dons Covid-19, GIFs animés et liens <code>http://</code> cassés.</li>
-          <li><strong>Surcharge latérale :</strong> suppression des 15+ bannières empilées à droite et élimination de tous les doublons.</li>
-        </ul>
-      </div>
-
-      <div class="stack-block add">
-        <span class="badge">À ajouter (2026)</span>
-        <ul>
-          <li><strong>Hero orienté démarches + recherche globale</strong> (sans effet « blog ministériel »).</li>
-          <li><strong>Catalogue Documentation filtrable</strong> (recherche instantanée, catégorie, année, aperçu et téléchargement démo).</li>
-          <li><strong>Accessibilité WCAG AA :</strong> navigation clavier, contraste élevé, responsive complet et contrôle <code>A- / A / A+</code>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="page-footer">
-      <span>Wonderful &amp; Co / Document de travail interne — Souhaib El Abidi</span>
-      <span>01 / 03</span>
-    </div>
-  </section>
-
-  <!-- ==================== PAGE 2 / 3 ==================== -->
-  <section class="a4-page">
-    <div>
-      <div class="page-header">
-        <strong>Wonderful &amp; Co</strong>
-        <span>SHADOWING / MISSION 01 · ÉLÉMENTS SENSIBLES &amp; BENCHMARK</span>
-      </div>
-      <div class="geo-strip"></div>
-    </div>
-
-    <div class="page-body">
-      <h2>03. Points sensibles à préserver impérativement (Garde-fous)</h2>
-      <p>
-        La refonte d’un portail des finances publiques impose des règles strictes pour garantir la crédibilité institutionnelle et la conformité au cahier des charges :
-      </p>
-
-      <div class="stack-block sensitive">
-        <span class="badge gold">Garde-fou 01 — Protocole trilingue &amp; Logo</span>
-        <h3>Identité institutionnelle sans copie de ressources</h3>
-        <p style="margin:0;">
-          Conserver la convention trilingue marocaine (<code>الخزينة العامة للمملكة</code> · Amazigh · <em>Trésorerie Générale du Royaume</em>) et la gravité du ton. Remplacer le bandeau bitmap 2015 par un <strong>emblème vectoriel SVG local</strong> inspiré de l’étoile géométrique à 8 branches, net sur tous les écrans, sans hotlinker ni copier le code du portail réel.
-        </p>
-      </div>
-
-      <div class="stack-block sensitive">
-        <span class="badge gold">Garde-fou 02 — Confiance &amp; Périmètre démo</span>
-        <h3>Aucun parcours trompeur de paiement ou d’authentification</h3>
-        <p style="margin:0;">
-          Ne jamais simuler la saisie de données bancaires, de CIN ou de mots de passe. Chaque bouton vers un téléservice privé (<em>Paiement en ligne</em>, <em>Connexion</em>, <em>Avis nominatif</em>, <em>Quittances</em>) ouvre une fenêtre modale claire indiquant que le service est <strong>hors périmètre de ce prototype non officiel</strong>.
-        </p>
-      </div>
-
-      <div class="stack-block sensitive">
-        <span class="badge gold">Garde-fou 03 — Bannières &amp; « Publicités » latérales</span>
-        <h3>Reclassement propre des portails partenaires</h3>
-        <p style="margin:0;">
-          Les bannières latérales actuelles ne sont pas des publicités commerciales, mais des portails publics partenaires (<em>Portail des Marchés Publics</em>, <em>OMCP</em>, <em>GID</em>, <em>FONDAFIP</em>, <em>Maroc.ma</em>, <em>Charte Iltizam</em>). Elles sont retirées de la colonne droite et regroupées dans une section ordonnée <strong>« Portails partenaires »</strong> en bas de page.
-        </p>
-      </div>
-
-      <div class="stack-block sensitive">
-        <span class="badge gold">Garde-fou 04 — Accessibilité &amp; Confidentialité</span>
-        <h3>Lisibilité universelle et mention obligatoire permanente</h3>
-        <p style="margin:0;">
-          Fournir les coordonnées de Rabat en texte HTML accessible (et non en image), assurer un contraste AA et un usage 100 % clavier, et afficher en permanence le bandeau <strong>« Prototype non officiel - exercice interne »</strong>.
-        </p>
-      </div>
-
-      <h2>04. Inspirations retenues (Benchmark international &amp; marocain 2026)</h2>
-      <p>
-        L’analyse comparative de portails gouvernementaux modernes permet d’écarter le modèle « blog d’actualités ministérielles » (trop centré sur les communiqués) au profit de véritables portails de services :
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 25%;">Portail de référence</th>
-            <th style="width: 75%;">Principes UX/UI retenus pour notre refonte</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>UAE — u.ae</strong><br /><span style="color:#64707d;">Émirats Arabes Unis</span></td>
-            <td>Hiérarchie orientée services, sobriété luxueuse et institutionnelle, espaces blancs maîtrisés, accents or/neutres élégants et zéro effet « blog ».</td>
-          </tr>
-          <tr>
-            <td><strong>Idarati.ma</strong><br /><span style="color:#64707d;">Maroc</span></td>
-            <td>Clarté citoyenne marocaine, recherche directe, subtils accents géométriques et barre d’accessibilité — <strong>ajustement retenu : coins plus nets (border-radius réduit)</strong> pour renforcer la stature institutionnelle du Trésor.</td>
-          </tr>
-          <tr>
-            <td><strong>DSFR &amp; Service-Public.fr</strong><br /><span style="color:#64707d;">France</span></td>
-            <td>Rigueur éditoriale, lisibilité exemplaire des pages documentaires, filtres stables et parcours publics structurés.</td>
-          </tr>
-          <tr>
-            <td><strong>GOV.UK &amp; USWDS</strong><br /><span style="color:#64707d;">UK / États-Unis</span></td>
-            <td>Langage clair, contraste WCAG AA+, navigation orientée tâches et bandeau supérieur officiel adapté pour notre mention « Prototype non officiel ».</td>
+            <td>Identité trilingue officielle (Arabe, Amazigh, Français), ton sobre, profils usagers, accès Paiement / Avis / Quittances (mode démo), bulletins mensuels, Charte Iltizam et siège de Rabat.</td>
+            <td>Badges Flash &amp; Acrobat, © 2015, dons Covid-19, colonne droite de 15+ bannières, doublons visuels, boutons <code>div</code>, liens <code>http://</code> cassés et GIFs animés.</td>
+            <td>Hero orienté services + recherche globale (sans effet blog), catalogue Documentation filtrable avec téléchargement démo, chiffres clés lisibles, WCAG AA et <code>A- / A / A+</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -512,105 +365,214 @@
 
     <div class="page-footer">
       <span>Wonderful &amp; Co / Document de travail interne — Souhaib El Abidi</span>
-      <span>02 / 03</span>
+      <span>01 / 04</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 3 / 3 ==================== -->
+  <!-- ==================== PAGE 02 / 04 ==================== -->
   <section class="a4-page">
     <div>
       <div class="page-header">
         <strong>Wonderful &amp; Co</strong>
-        <span>SHADOWING / MISSION 01 · DESIGN CARDS &amp; PLAN 4 JOURS</span>
+        <span>SHADOWING / MISSION 01 — GARDE-FOUS &amp; BENCHMARK VISUEL</span>
       </div>
-      <div class="geo-strip"></div>
     </div>
 
     <div class="page-body">
-      <h2>05. Cartes de Design — Deux propositions véritablement distinctes</h2>
+      <h2><span class="num">03.</span>Points sensibles à respecter impérativement</h2>
       <p>
-        Chaque proposition couvre les mêmes 4 pages navigables (<strong>Accueil</strong>, <strong>Documentation et publications</strong>, <strong>Actualités</strong>, <strong>FAQ &amp; Infos pratiques</strong>), mais avec une identité visuelle, une mise en page et une ergonomie distinctes :
+        Sur un portail public de finances, certains repères institutionnels et juridiques ne doivent jamais être compromis :
       </p>
 
-      <div class="design-card p1">
-        <div class="design-card-head">
-          <div class="sub">Design Card 01 · proposition-1/</div>
-          <h3>Proposition 1 — « Institutionnel Éditorial »</h3>
-        </div>
-        <div class="design-card-body">
-          <div class="swatches">
-            <span class="swatch" style="background:#0F2537"></span>
-            <span class="swatch" style="background:#B8532A"></span>
-            <span class="swatch" style="background:#C9973E"></span>
-            <span class="swatch" style="background:#FAF9F6"></span>
-            <span>Marine royal · Terre cuite TGR · Or discret · Coins nets (4 px)</span>
-          </div>
-          <ul>
-            <li><strong>Esprit :</strong> autorité publique classique (DSFR + GOV.UK + sobriété UAE), titres Serif éditoriaux et corps Sans-Serif.</li>
-            <li><strong>Accueil :</strong> en-tête trilingue structuré, Hero mission + recherche globale + panneau latéral d’accès rapides, onglets par profil, bande Chiffres clés et actualités sobres en 2 colonnes.</li>
-            <li><strong>Documentation :</strong> <strong>barre latérale de filtres fixe à gauche</strong> + tableau/liste éditoriale, aperçu modal et téléchargement démo local.</li>
-          </ul>
-        </div>
+      <div class="note">
+        <span class="note-label">Garde-fou 01 — Protocole trilingue &amp; Emblème local</span>
+        <p>Préserver la convention officielle marocaine (Arabe, Amazigh, Français) dans l’en-tête. Remplacer le bandeau bitmap 2015 par un <strong>emblème vectoriel SVG local</strong> inspiré de l’étoile marocaine, sans copier ni hotlinker aucune ressource du site réel.</p>
       </div>
 
-      <div class="design-card p2">
-        <div class="design-card-head">
-          <div class="sub">Design Card 02 · proposition-2/</div>
-          <h3>Proposition 2 — « Portail Services &amp; Bento »</h3>
-        </div>
-        <div class="design-card-body">
-          <div class="swatches">
-            <span class="swatch" style="background:#0E4D3B"></span>
-            <span class="swatch" style="background:#C9973E"></span>
-            <span class="swatch" style="background:#1E293B"></span>
-            <span class="swatch" style="background:#F4F6F5"></span>
-            <span>Vert émeraude souverain · Or/Sable UAE · Ardoise · Coins structurés (6 px)</span>
-          </div>
-          <ul>
-            <li><strong>Esprit :</strong> portail e-gouvernement 2026 inspiré de <strong>u.ae</strong> et <strong>Idarati.ma</strong> (sans excès d’arrondis), typographie Sans-Serif géométrique et chiffres tabulaires.</li>
-            <li><strong>Accueil :</strong> en-tête compact sticky, Hero centré orienté action + recherche instantanée, <strong>sélecteur de profil pilotant une grille Bento modulaire</strong>.</li>
-            <li><strong>Documentation :</strong> <strong>grille de cartes</strong> + barre horizontale de filtres rapides + <strong>tiroir latéral (drawer)</strong> de prévisualisation avant téléchargement.</li>
-          </ul>
-        </div>
+      <div class="note">
+        <span class="note-label">Garde-fou 02 — Zéro faux parcours de paiement ou de connexion</span>
+        <p>Ne jamais collecter d’identifiants, CIN ou coordonnées bancaires. Chaque clic sur un service privé (Paiement, Connexion, Avis nominatif, Réclamations) ouvre un avis explicite indiquant que le parcours est <strong>hors périmètre de ce prototype non officiel</strong>.</p>
       </div>
 
-      <h2>06. Nouvelles fonctionnalités &amp; Plan de livraison (J1–J4)</h2>
+      <div class="note">
+        <span class="note-label">Garde-fou 03 — Reclassement des portails partenaires</span>
+        <p>Les bannières latérales actuelles ne sont pas des publicités commerciales mais des portails publics partenaires (Marchés Publics, OMCP, GID, FONDAFIP, Maroc.ma, Charte Iltizam). Elles sont regroupées proprement dans une section dédiée <strong>« Portails partenaires »</strong> en bas de page.</p>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Garde-fou 04 — Accessibilité universelle &amp; Mention permanente</span>
+        <p>Rendre les coordonnées de Rabat en texte HTML lisible, garantir un contraste élevé et une navigation 100 % clavier, et afficher en permanence la mention <strong>« Prototype non officiel - exercice interne »</strong>.</p>
+      </div>
+
+      <h2><span class="num">04.</span>Benchmark visuel : Idarati.ma, UAE (u.ae), DSFR &amp; GOV.UK</h2>
+
+      <figure class="figure" style="margin-bottom: 9px;">
+        <img src="assets/idarati-benchmark.png" alt="Capture réelle du portail marocain Idarati.ma" class="bench-img" />
+        <figcaption>
+          <strong>Figure 2 — Capture réelle d’Idarati.ma :</strong> clarté citoyenne, motif géométrique zellige discret et rail d’accessibilité latéral. <span class="blue">Point d’amélioration retenu :</span> réduire fortement les arrondis (<code>border-radius</code>) pour donner plus d’autorité institutionnelle au Trésor.
+        </figcaption>
+      </figure>
+
       <table>
         <thead>
           <tr>
-            <th style="width: 15%;">Étape</th>
-            <th style="width: 42%;">Livrables &amp; Nouvelles fonctionnalités</th>
-            <th style="width: 43%;">Validation &amp; Critères</th>
+            <th style="width: 24%;">Référence</th>
+            <th style="width: 76%;">Enseignements appliqués à la refonte TGR</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>J1 (Fait)</strong><br />Analyse</td>
-            <td>Audit chiffré du portail live, garde-fous sensibles, benchmark UAE / Idarati, structure repo <code>tgr-redesign/</code> et ce rapport PDF A4.</td>
-            <td>Node LTS &amp; Git prêts, dépôt initialisé, compte rendu J1 à Jamal (Aymane en CC).</td>
+            <td><strong>UAE — u.ae</strong></td>
+            <td>Sobriété institutionnelle haut de gamme, hiérarchie orientée services, respiration maîtrisée et rejet total du format « blog ministériel ».</td>
           </tr>
           <tr>
-            <td><strong>J2</strong><br />Proposition 1</td>
-            <td>Prototype complet <code>proposition-1/</code> (Accueil, Documentation filtrable, Actualités, FAQ, modale démo, <code>A-/A/A+</code>).</td>
-            <td>Responsive 3 écrans, navigation clavier, mention « Prototype non officiel », <code>npm run build</code> validé.</td>
+            <td><strong>Idarati.ma (Maroc)</strong></td>
+            <td>Repères marocains modernes, accents zellige légers et barre d’accessibilité — adaptés avec des <span class="blue">coins nets et structurés (4 à 6 px)</span>.</td>
           </tr>
           <tr>
-            <td><strong>J3</strong><br />Proposition 2</td>
-            <td>Prototype distinct <code>proposition-2/</code> (direction UAE × Idarati à coins nets, grille Bento par profil, cartes + drawer Documentation).</td>
-            <td>Vraie différence visuelle et structurelle, données locales autonomes, <code>npm run build</code> validé.</td>
-          </tr>
-          <tr>
-            <td><strong>J4</strong><br />Tests &amp; Final</td>
-            <td>Tests responsive/accessibilité, vérification <code>npm install / dev / build</code> par dossier, <code>README.md</code>, push GitHub <strong>privé</strong> &amp; pitch oral.</td>
-            <td>Aucun <code>node_modules</code> versionné, aucune publication publique, choix UX/UI argumentés.</td>
+            <td><strong>DSFR &amp; GOV.UK</strong></td>
+            <td>Lisibilité documentaire exemplaire, contraste AA+, filtres stables et bandeau supérieur d’état adapté pour la mention de prototype.</td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="page-footer">
+      <span>Wonderful &amp; Co / Document de travail interne — Souhaib El Abidi</span>
+      <span>02 / 04</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 03 / 04 ==================== -->
+  <section class="a4-page">
+    <div>
+      <div class="page-header">
+        <strong>Wonderful &amp; Co</strong>
+        <span>SHADOWING / MISSION 01 — PROPOSITIONS VISUELLES 2026</span>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <h2><span class="num">05.</span>Aperçu des deux directions de design (Visuels générés)</h2>
+      <p>
+        Les deux prototypes couvrent les mêmes 4 pages navigables tout en offrant deux architectures ergonomiques distinctes (au-delà d’un simple changement de couleurs) :
+      </p>
+
+      <div class="concept-section">
+        <figure class="figure">
+          <img src="assets/concept-1-preview.jpg" alt="Maquette conceptuelle de la Proposition 1 : Institutionnel Éditorial" class="concept-img" />
+          <figcaption>
+            <strong>Figure 3 — Proposition 1 (« Institutionnel Éditorial », dossier <code>proposition-1/</code>) :</strong> inspiration DSFR / GOV.UK / UAE. En-tête trilingue à deux niveaux avec <code>A- / A / A+</code>, Hero orienté démarches avec panneau d’accès rapides, onglets par profil usager, chiffres clés et <span class="blue">sidebar de filtres fixe à gauche</span> sur la page Documentation.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="concept-section" style="margin-bottom:0;">
+        <figure class="figure">
+          <img src="assets/concept-2-preview.jpg" alt="Maquette conceptuelle de la Proposition 2 : Portail Services et Bento" class="concept-img" />
+          <figcaption>
+            <strong>Figure 4 — Proposition 2 (« Portail Services &amp; Bento », dossier <code>proposition-2/</code>) :</strong> inspiration <strong>u.ae × Idarati.ma</strong> à coins structurés (6 px). En-tête compact sticky, Hero centré avec recherche instantanée, <span class="blue">sélecteur de profil pilotant une grille Bento modulaire</span>, rail d’accessibilité et <span class="blue">cartes + tiroir latéral (drawer)</span> sur la page Documentation.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Wonderful &amp; Co / Document de travail interne — Souhaib El Abidi</span>
+      <span>03 / 04</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 04 / 04 ==================== -->
+  <section class="a4-page">
+    <div>
+      <div class="page-header">
+        <strong>Wonderful &amp; Co</strong>
+        <span>SHADOWING / MISSION 01 — FONCTIONNALITÉS 2026 &amp; PLAN J1–J4</span>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <h2><span class="num">06.</span>Nouvelles fonctionnalités front-end intégrées (React)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">Fonctionnalité 2026</th>
+            <th style="width: 37%;">Proposition 1 (Éditorial)</th>
+            <th style="width: 37%;">Proposition 2 (Services &amp; Bento)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Navigation &amp; Recherche</strong></td>
+            <td>En-tête 2 niveaux, menu mobile, recherche globale Hero redirigeant vers le catalogue.</td>
+            <td>En-tête sticky compact, recherche centrale avec <span class="blue">suggestions instantanées</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Parcours par profil</strong></td>
+            <td>Onglets accessibles (Citoyens, Entreprises, Fonctionnaires, Collectivités) avec 3 actions dédiées.</td>
+            <td>Sélecteur segmenté mettant à jour une <span class="blue">grille Bento asymétrique</span> + indicateur clé.</td>
+          </tr>
+          <tr>
+            <td><strong>Documentation &amp; Publications</strong></td>
+            <td>Barre latérale fixe (mot-clé, catégorie, année, format), liste structurée, modale d’aperçu et téléchargement démo.</td>
+            <td>Barre horizontale + puces catégories, <span class="blue">grille 3 colonnes</span>, tiroir latéral d’aperçu (drawer) et téléchargement démo.</td>
+          </tr>
+          <tr>
+            <td><strong>Actualités &amp; FAQ</strong></td>
+            <td>Dépêches filtrables avec lecteur extensible, FAQ recherchable, siège de Rabat et Charte Iltizam.</td>
+            <td>Grille d’actualités avec article vedette, FAQ par onglets thématiques et cartes contact.</td>
+          </tr>
+          <tr>
+            <td><strong>Accessibilité &amp; Démo</strong></td>
+            <td>Lien d’évitement, <code>A- / A / A+</code>, contraste AA, clavier et modale explicite hors périmètre.</td>
+            <td>Rail latéral d’accessibilité (<code>A-/A/A+</code>, mode contraste renforcé, retour haut) et modale démo.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2><span class="num">07.</span>Plan de réalisation et critères de validation (4 jours)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%;">Jour</th>
+            <th style="width: 45%;">Travaux réalisés / planifiés</th>
+            <th style="width: 40%;">Validation attendue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong class="blue">J1</strong><br />Analyse</td>
+            <td>Audit chiffré du portail live, règles de points sensibles, benchmark visuel, maquettes de direction et ce dossier PDF A4.</td>
+            <td>Dépôt GitHub privé <code>TGR-redesign</code> initialisé, point quotidien avec Jamal (Aymane en copie).</td>
+          </tr>
+          <tr>
+            <td><strong class="blue">J2</strong><br />Prop. 1</td>
+            <td>Développement complet de <code>proposition-1/</code> (React, Tailwind CSS, Vite, React Router, Lucide, données fictives locales).</td>
+            <td>4 pages navigables, responsive, clavier, mention non officielle, <code>npm run build</code> sans erreur.</td>
+          </tr>
+          <tr>
+            <td><strong class="blue">J3</strong><br />Prop. 2</td>
+            <td>Développement complet de <code>proposition-2/</code> (direction UAE × Idarati, grille Bento interactive, cartes + drawer).</td>
+            <td>Vraie différence structurelle avec la Prop. 1, données autonomes, <code>npm run build</code> sans erreur.</td>
+          </tr>
+          <tr>
+            <td><strong class="blue">J4</strong><br />Finalisation</td>
+            <td>Tests complets (desktop, tablette, mobile 375 px, clavier), vérification <code>npm install / dev / build</code>, <code>README.md</code> et soutenance orale.</td>
+            <td>Aucun <code>node_modules</code> dans Git, dépôt strictement privé, accès accordé au mentor.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="margin-top: 12px;">
+        <span class="note-label">Note technique — Démarrage indépendant des deux prototypes</span>
+        <p>Depuis <code>proposition-1/</code> ou <code>proposition-2/</code> : exécuter <code>npm install</code> puis <code>npm run dev</code> (et <code>npm run build</code> pour vérifier la compilation). Aucune clé API ni configuration externe requise.</p>
+      </div>
     </div>
 
     <div class="page-footer">
       <span>Prototype non officiel - exercice interne · Dépôt GitHub privé uniquement</span>
-      <span>03 / 03</span>
+      <span>04 / 04</span>
     </div>
   </section>
 
