@@ -3,7 +3,8 @@
 @layer base {
   :root {
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-arabic: "Sakkal Majalla", "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
+    --font-arabic-display: "Almarai", "Tajawal", Tahoma, sans-serif;
+    --font-arabic-body: "Tajawal", "Almarai", Tahoma, sans-serif;
     --font-numerals: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --tgr-green: #0d4a38;
     --tgr-green-dark: #083225;
@@ -14,31 +15,6 @@
   .font-numerals {
     font-family: var(--font-numerals);
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Police officielle Sakkal Majalla en mode Arabe RTL — supprime le letter-spacing pour préserver les ligatures arabes */
-  .lang-ar {
-    font-family: var(--font-arabic);
-  }
-
-  .lang-ar * {
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-  }
-
-  .lang-ar .text-xs {
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-
-  .lang-ar .text-sm {
-    font-size: 1.05rem;
-    line-height: 1.58;
-  }
-
-  .lang-ar .text-base {
-    font-size: 1.15rem;
-    line-height: 1.62;
   }
 
   html,
@@ -61,6 +37,74 @@
   html.text-scale-lg {
     font-size: 18px;
   }
+}
+
+/* Typographie arabe moderne (Almarai titres/UI + Tajawal corps) — hors @layer pour surclasser les utilitaires Tailwind v4 */
+.lang-ar {
+  font-family: var(--font-arabic-body);
+}
+
+.lang-ar * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.lang-ar h1,
+.lang-ar h2,
+.lang-ar h3,
+.lang-ar h4,
+.lang-ar header a,
+.lang-ar header button,
+.lang-ar button {
+  font-family: var(--font-arabic-display);
+}
+
+.lang-ar .font-numerals {
+  font-family: var(--font-numerals);
+}
+
+.lang-ar h1 {
+  line-height: 1.28;
+}
+
+.lang-ar h2,
+.lang-ar h3 {
+  line-height: 1.38;
+}
+
+.lang-ar .text-\[10px\] {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.lang-ar .text-\[11px\] {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lang-ar .text-xs {
+  font-size: 0.915rem;
+  line-height: 1.55;
+}
+
+.lang-ar .text-\[13px\] {
+  font-size: 0.95rem;
+  line-height: 1.58;
+}
+
+.lang-ar .text-sm {
+  font-size: 1rem;
+  line-height: 1.66;
+}
+
+.lang-ar .text-base {
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.lang-ar .text-lg {
+  font-size: 1.2rem;
+  line-height: 1.62;
 }
 
 /* Élévation nette et cohérente sur Chrome sans bordures lourdes (clarté Idarati × u.ae) */

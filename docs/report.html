@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport de Réalisation — Refonte Portail TGR (Proposition 1)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 9pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      padding: 15mm 16mm 14mm 16mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* En-tête et pied de page strictement noir sur blanc */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #111111;
+      font-size: 7.8pt;
+      color: #111111;
+    }
+
+    .page-header strong {
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-footer {
+      padding-top: 6px;
+      border-top: 1px solid #d4d4d4;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.6pt;
+      color: #111111;
+    }
+
+    /* Strictement 2 couleurs : Noir (#111111) + Bleu (#1D4ED8) — Zéro ombre, Zéro fond coloré */
+    .kicker {
+      font-size: 7.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #111111;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: #111111;
+      margin: 12px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #111111;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    h2 .num {
+      color: #1d4ed8;
+      margin-right: 4px;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+      color: #111111;
+      font-size: 8.7pt;
+    }
+
+    ul {
+      margin: 3px 0 6px 0;
+      padding-left: 15px;
+    }
+
+    li {
+      margin-bottom: 3.5px;
+      font-size: 8.5pt;
+      color: #111111;
+    }
+
+    .blue {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    /* Métadonnées sans aucun fond coloré */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 6px 0;
+      margin-bottom: 10px;
+    }
+
+    .meta-cell span {
+      display: block;
+      font-size: 6.9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .meta-cell strong {
+      font-size: 8.3pt;
+      color: #111111;
+      font-weight: 600;
+    }
+
+    /* Note bleue minimaliste sur fond blanc pur */
+    .note {
+      border-left: 2.5px solid #1d4ed8;
+      padding: 2px 0 2px 10px;
+      margin: 7px 0 10px 0;
+      background: #ffffff;
+    }
+
+    .note-label {
+      display: block;
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+      margin-bottom: 2px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 8.4pt;
+    }
+
+    /* Figures captures réelles */
+    .figure {
+      margin: 5px 0 8px 0;
+      border: 1px solid #d4d4d4;
+      padding: 4px;
+      background: #ffffff;
+    }
+
+    .figure img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #e5e5e5;
+      object-fit: contain;
+    }
+
+    .figure-hero img {
+      max-height: 102mm;
+      object-fit: contain;
+    }
+
+    .figure-medium img {
+      max-height: 64mm;
+      object-fit: contain;
+    }
+
+    .figure-half img {
+      max-height: 58mm;
+      object-fit: contain;
+    }
+
+    .figure-ar-hero img {
+      max-height: 76mm;
+      object-fit: contain;
+    }
+
+    .figure figcaption {
+      margin-top: 4px;
+      font-size: 7.5pt;
+      color: #111111;
+      line-height: 1.35;
+    }
+
+    .figure figcaption strong {
+      color: #1d4ed8;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0 6px 0;
+    }
+
+    .split-52-48 {
+      display: grid;
+      grid-template-columns: 52% 48%;
+      gap: 12px;
+      align-items: start;
+      margin: 5px 0 8px 0;
+    }
+
+    /* Tableaux sans aucun fond coloré */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 8.1pt;
+      background: #ffffff;
+    }
+
+    th, td {
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    th {
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #111111;
+    }
+
+    .code-inline {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.9pt;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section class="a4-page">
+    <header class="page-header">
+      <strong>Rapport de Réalisation — Refonte Front-End TGR (Proposition 1)</strong>
+      <span>Wonderful &amp; Co · Mission 01 · Décembre 2026</span>
+    </header>
+
+    <div class="page-body">
+      <div class="kicker">Prototype non officiel — Exercice interne · Synthèse des évolutions réalisées</div>
+      <h1>Proposition 1 : Portail Institutionnel TGR — Changements, UI &amp; Version Arabe RTL</h1>
+
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <span>Stagiaire</span>
+          <strong>Souhaib El Abidi</strong>
+        </div>
+        <div class="meta-cell">
+          <span>Encadrement</span>
+          <strong>Jamal Saadoun (CC Aymane)</strong>
+        </div>
+        <div class="meta-cell">
+          <span>Stack technique</span>
+          <strong>React 19 · Tailwind v4 · Vite 6</strong>
+        </div>
+        <div class="meta-cell">
+          <span>Dépôt privé</span>
+          <strong>SHXbaby/TGR-redesign</strong>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Objet de ce rapport actualisé</span>
+        <p>
+          Ce document présente exclusivement les <strong>réalisations concrètes et les itérations visuelles, fonctionnelles et techniques</strong>
+          développées sur la <strong>Proposition 1</strong> du portail de la Trésorerie Générale du Royaume (TGR). Il remplace le premier document
+          d'analyse J1 et documente chaque composant interactif, actif graphique et adaptation bilingue FR / Arabe RTL déployé dans le dépôt privé.
+        </p>
+      </div>
+
+      <h2><span class="num">01.</span> Page d'accueil (Index) : Identité officielle, Hero 50/50 &amp; Recherche vitrée</h2>
+
+      <figure class="figure figure-hero">
+        <img src="../proposition-1/screenshots/01-accueil-hero-fr.png" alt="Page d'accueil Proposition 1 en français" />
+        <figcaption>
+          <strong>Capture 01 — Index (Accueil FR, 1440×900) :</strong> En-tête épuré intégré au Hero, logo trilingue officiel intact à gauche,
+          Hero 50/50 avec carrousel automatique 3 cartes à droite et barre de recherche vitrée flottante.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>
+          <strong>Identité officielle strictement préservée :</strong> intégration du logo trilingue officiel transparent (<span class="code-inline">tgr-logo.png</span>)
+          sans aucune déformation et création d'une icône d'onglet carrée dédiée (<span class="code-inline">favicon.png</span>, 128×128). Palette souveraine verrouillée :
+          vert émeraude (<span class="code-inline">#0D4A38</span>), or raffiné (<span class="code-inline">#C59638</span>) et encre noire (<span class="code-inline">#111111</span>) sur fond blanc pur.
+        </li>
+        <li>
+          <strong>En-tête sans rupture visuelle :</strong> suppression du bandeau supérieur vert et de la bordure inférieure pour fusionner l'en-tête non figé
+          (<span class="code-inline">#F9FAF9</span>) avec le Hero. Menus déroulants structurés à double action : clic sur le libellé pour naviguer, clic sur le chevron
+          pour ouvrir la liste des sous-rubriques.
+        </li>
+        <li>
+          <strong>Hero 50/50 &amp; Carrousel 3 cartes automatisé :</strong> sur-titre institutionnel pur <span class="blue">Trésorerie Générale du Royaume · 2026</span>
+          avec balayage lumineux vitré (sans cadre ni puce), texte animé lettre par lettre à gauche (bouton CTA fixe passant du vert à l'or au survol)
+          et carrousel 3 cartes à droite défilant automatiquement de droite à gauche toutes les 5 secondes (pause au survol, aperçus latéraux transparents ~10 %, titre or discret).
+        </li>
+        <li>
+          <strong>Barre de recherche flottante vitrée :</strong> positionnée à la charnière entre le Hero et les services, dotée d'un effet verre subtil,
+          d'un halo émeraude/or discret et d'une recherche directe connectée au catalogue documentaire local.
+        </li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <span>Trésorerie Générale du Royaume — Prototype non officiel (exercice interne)</span>
+      <span>Page 1 / 4</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section class="a4-page">
+    <header class="page-header">
+      <strong>Rapport de Réalisation — Refonte Front-End TGR (Proposition 1)</strong>
+      <span>Éléments clés, Visuels Studio &amp; Chiffres clés</span>
+    </header>
+
+    <div class="page-body">
+      <h2><span class="num">02.</span> Services en ligne, 16 visuels studio cohérents &amp; 7 profils usagers</h2>
+
+      <figure class="figure figure-medium">
+        <img src="../proposition-1/screenshots/02-services-et-profils-fr.png" alt="Services en ligne et sélecteur de 7 profils TGR" />
+        <figcaption>
+          <strong>Capture 02 — Accès rapides aux démarches &amp; 7 profils TGR :</strong> Quatre visuels studio unifiés (cyclorama gris clair, verre émeraude,
+          blanc mat et or brossé) et barre de sélection des 7 profils alignée sur une seule ligne.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>
+          <strong>Direction artistique unifiée (16 visuels dédiés) :</strong> remplacement des visuels génériques et élimination complète des doublons sur
+          la page d'accueil. Chaque service en ligne (<em>Paiement en ligne</em>, <em>Avis d'imposition</em>, <em>Téléchargement de quittances</em>,
+          <em>Connexion Téléservices</em>) et chaque profil dispose désormais d'une illustration studio minimaliste propre à son sujet.
+        </li>
+        <li>
+          <strong>Parcours par profil sur une seule ligne :</strong> restructuration du sélecteur des 7 profils officiels (<em>Contribuable, Entreprise,
+          Fonctionnaire, Collectivité, Ordonnateur, DRH, Banque TGR</em>) afin d'éliminer tout retour à la ligne sur bureau et tout débordement horizontal sur mobile.
+        </li>
+      </ul>
+
+      <h2><span class="num">03.</span> Repères &amp; chiffres clés et rail flottant Téléservices</h2>
+
+      <figure class="figure figure-medium">
+        <img src="../proposition-1/screenshots/03-reperes-chiffres-cles-fr.png" alt="Repères et chiffres clés et Vie institutionnelle" />
+        <figcaption>
+          <strong>Capture 03 — Repères &amp; chiffres clés et Vie institutionnelle :</strong> Chiffres tabulaires or (<span class="code-inline">Outfit</span>),
+          animation de comptage progressif au défilement et sur-titres noirs à contraste maximal.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>
+          <strong>Micro-interactions calibrées sur les chiffres clés :</strong> comptage progressif fluide au défilement (<span class="code-inline">2,1 s</span>)
+          synchronisé avec la barre de progression dorée ; cartes volontairement <strong>fixes au survol</strong> (sans soulèvement) avec une double ombre
+          émeraude/encre renforcée pour Chrome et une ligne inférieure <strong>vert souverain uni</strong> (<span class="code-inline">#0D4A38</span>) qui s'étend progressivement.
+        </li>
+        <li>
+          <strong>Bouton dynamique Téléservices :</strong> retiré de l'en-tête pour alléger la barre de navigation et repositionné en bouton circulaire
+          flottant en bas à droite au-dessus du retour haut de page, avec changement de couleur vert ↔ or au clic et ouverture du panneau démo.
+        </li>
+      </ul>
+
+      <div class="note">
+        <span class="note-label">Contraste &amp; lisibilité éditoriale</span>
+        <p>
+          Tous les sur-titres de sections (<span class="blue">Services en ligne</span>, <span class="blue">Vie institutionnelle</span>,
+          <span class="blue">Bulletin mensuel</span>) ainsi que les étiquettes des <em>Portails partenaires</em> ont été harmonisés en noir franc
+          (<span class="code-inline">#111111</span>) sur fond blanc afin de maximiser le contraste et réserver l'or uniquement aux indicateurs clés et filets.
+        </p>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>Trésorerie Générale du Royaume — Prototype non officiel (exercice interne)</span>
+      <span>Page 2 / 4</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <section class="a4-page">
+    <header class="page-header">
+      <strong>Rapport de Réalisation — Refonte Front-End TGR (Proposition 1)</strong>
+      <span>Transition dynamique, Institution &amp; Documentation</span>
+    </header>
+
+    <div class="page-body">
+      <h2><span class="num">04.</span> Écran de transition dynamique (2 s) basé sur l'emblème TGR</h2>
+
+      <div class="split-52-48">
+        <figure class="figure" style="margin:0;">
+          <img src="../proposition-1/screenshots/07-pageloader-embleme-tgr.png" alt="Transition PageLoader avec emblème vectoriel TGR" />
+          <figcaption>
+            <strong>Capture 04 — Transition 2 s en cours de tracé :</strong> Voile blanc translucide laissant apparaître la page cible en arrière-plan
+            pendant le tracé des courbes autour de l'étoile officielle.
+          </figcaption>
+        </figure>
+        <div>
+          <p>
+            Un composant <span class="code-inline">PageLoader.jsx</span> sur mesure, inspiré par la précision temporelle du portail <span class="blue">u.ae</span>,
+            accompagne désormais l'ouverture initiale, chaque changement de page (<em>Accueil, Actualités, Documentation, Infos pratiques</em>) et chaque bascule de langue :
+          </p>
+          <ul>
+            <li><strong>Zéro écran vide :</strong> la page cible s'affiche immédiatement sous un voile blanc pur translucide (<span class="code-inline">rgba(255,255,255,0.8)</span>, sans flou) et reste non cliquable jusqu'à la fin de l'animation.</li>
+            <li><strong>Tracé vectoriel épuré :</strong> étoile centrale à 8 branches fixe, arcs et 3 courbes inférieures à extrémités franches (<span class="code-inline">strokeLinecap="butt"</span>, sans aucun point arrondi ni texte en dessous) accompagnés de traits d'écho subtils.</li>
+            <li><strong>Séquence de disparition ordonnée :</strong> après tracé complet, l'emblème s'efface en douceur en premier (<span class="code-inline">1,42 s → 1,88 s</span>), puis le voile translucide disparaît 100 ms plus tard (<span class="code-inline">2,00 s</span>) en rendant la page interactive.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2><span class="num">05.</span> Catalogue documentaire interactif, Institution &amp; E-Services publics</h2>
+
+      <div class="two-col">
+        <figure class="figure figure-half" style="margin:0;">
+          <img src="../proposition-1/screenshots/05-documentation-catalogue-fr.png" alt="Page Documentation et publications avec filtres" />
+          <figcaption>
+            <strong>Capture 05 — Documentation &amp; publications :</strong> Recherche locale, 5 onglets (dont <em>Formulaires</em>), filtres thématiques/année et téléchargement démo.
+          </figcaption>
+        </figure>
+        <figure class="figure figure-half" style="margin:0;">
+          <img src="../proposition-1/screenshots/04-institution-actualites-fr.png" alt="Section Institution et 4 missions statutaires" />
+          <figcaption>
+            <strong>Capture 06 — Institution &amp; Actualités :</strong> Tutelle Ministère de l'Économie et des Finances, 4 missions statutaires et liens directs vers les bulletins.
+          </figcaption>
+        </figure>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Page / Module</th>
+            <th style="width: 48%;">Fonctionnalités livrées dans Proposition 1</th>
+            <th style="width: 28%;">Conformité Mission 01</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Accueil</strong> (<span class="code-inline">/</span>)</td>
+            <td>Hero 50/50 + carrousel 3 cartes, recherche vitrée, 4 services studio, 7 profils, chiffres clés animés, 4 missions TGR, E-Services publics (QR, multi-canal, virement), actualités et partenaires.</td>
+            <td>Zéro publicité héritée ; parcours sensibles isolés en modale démo explicite.</td>
+          </tr>
+          <tr>
+            <td><strong>Documentation</strong> (<span class="code-inline">/documentation</span>)</td>
+            <td>Catalogue local de 15 documents et formulaires, recherche mot-clé/référence, filtres section/thématique/année, prévisualisation et téléchargement fictif.</td>
+            <td>100 % données locales JS/JSON, sans API ni backend externe.</td>
+          </tr>
+          <tr>
+            <td><strong>Actualités</strong> (<span class="code-inline">/actualites</span>)</td>
+            <td>Dépêches institutionnelles filtrables par catégorie (<em>Statistiques, Coopération, Finances locales, Marchés publics</em>) et lecture modale.</td>
+            <td>Navigation fluide avec transition 2 s et traduction Arabe complète.</td>
+          </tr>
+          <tr>
+            <td><strong>Infos pratiques</strong> (<span class="code-inline">/informations-pratiques</span>)</td>
+            <td>6 domaines pratiques, 5 guides bilingues E-Services (4T, compte, e-mail, mot de passe, 2FA), guide Réclamations, annuaire filtrable 8 villes et FAQ accordéon.</td>
+            <td>Mention obligatoire <em>Prototype non officiel</em> visible en pied de page et modales.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span>Trésorerie Générale du Royaume — Prototype non officiel (exercice interne)</span>
+      <span>Page 3 / 4</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <section class="a4-page">
+    <header class="page-header">
+      <strong>Rapport de Réalisation — Refonte Front-End TGR (Proposition 1)</strong>
+      <span>Refonte Arabe RTL (Almarai + Tajawal) &amp; Dépôt GitHub</span>
+    </header>
+
+    <div class="page-body">
+      <h2><span class="num">06.</span> Refonte intégrale Arabe RTL — Typographie Almarai &amp; Tajawal</h2>
+
+      <figure class="figure figure-ar-hero">
+        <img src="../proposition-1/screenshots/06-accueil-hero-arabe-rtl.png" alt="Page d'accueil Proposition 1 en Arabe RTL avec Almarai et Tajawal" />
+        <figcaption>
+          <strong>Capture 07 — Accueil Arabe RTL (1440×900) :</strong> Titres en <span class="code-inline">Almarai</span>, corps en <span class="code-inline">Tajawal</span>,
+          miroir RTL complet de la navigation et du Hero, logo officiel TGR maintenu à gauche et sélecteur <span class="code-inline">FR | عربي | ⵜⵎⵣ</span> ancré à droite.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>
+          <strong>Optimisation typographique Arabe (<span class="code-inline">Almarai</span> + <span class="code-inline">Tajawal</span>) :</strong>
+          remplacement de la police initiale par le duo web institutionnel <strong>Almarai</strong> (titres, menus, boutons) et <strong>Tajawal</strong> (textes et cartes),
+          accompagné d'une réévaluation proportionnelle des tailles CSS hors <span class="code-inline">@layer</span> Tailwind v4 afin d'éliminer tout texte trop petit
+          et de supprimer le <span class="code-inline">letter-spacing</span> pour préserver l'intégrité des ligatures cursives arabes.
+        </li>
+        <li>
+          <strong>Adaptation RTL complète sur les 4 pages :</strong> traduction institutionnelle complète dans <span class="code-inline">src/data/translations.js</span>,
+          révélation animée mot par mot de droite à gauche sur le Hero, flèches et lignes de survol inversées, conservation des nombres (<span class="code-inline">+7.4 %</span>,
+          numéros de téléphone) en <span class="code-inline">dir="ltr"</span> et correction du débordement de l'en-tête sur écrans intermédiaires.
+        </li>
+      </ul>
+
+      <h2><span class="num">07.</span> Vues vérifiées en Arabe RTL : Services, Réclamations &amp; Annuaire</h2>
+
+      <div class="two-col">
+        <figure class="figure figure-half" style="margin:0;">
+          <img src="../proposition-1/screenshots/08-services-arabe-rtl.png" alt="Services en ligne en Arabe RTL" />
+          <figcaption>
+            <strong>Capture 08 — Services en ligne (AR RTL) :</strong> Cartes studio, badges <em>تجريبي</em> et sélecteur des 7 catégories d'usagers parfaitement lisibles.
+          </figcaption>
+        </figure>
+        <figure class="figure figure-half" style="margin:0;">
+          <img src="../proposition-1/screenshots/10-reclamations-arabe-rtl.png" alt="Section Réclamations en Arabe RTL" />
+          <figcaption>
+            <strong>Capture 09 — Réclamations (الشكايات عبر الإنترنت) :</strong> 3 engagements qualité, grille des 9 références par statut et accès à l'annuaire régional 8 villes.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="note" style="margin-top: 8px;">
+        <span class="note-label">Livraison, vérification technique &amp; confidentialité du dépôt</span>
+        <p>
+          <strong>Build de production validé :</strong> <span class="code-inline">npm run build</span> s'exécute sans erreur (<span class="code-inline">vite v6.4.6</span>,
+          2 115 modules). L'ensemble du code source <span class="code-inline">proposition-1/</span>, les captures vérifiées (<span class="code-inline">proposition-1/screenshots/</span>),
+          le <span class="code-inline">README.md</span> mis à jour et ce rapport sont synchronisés sur le dépôt <strong>strictement privé</strong>
+          <span class="blue">https://github.com/SHXbaby/TGR-redesign</span> (partage réservé aux collaborateurs invités dans <em>Settings → Collaborators</em>, sans mise en ligne publique).
+        </p>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>Trésorerie Générale du Royaume — Prototype non officiel (exercice interne)</span>
+      <span>Page 4 / 4</span>
+    </footer>
+  </section>
+
+</body>
+</html>

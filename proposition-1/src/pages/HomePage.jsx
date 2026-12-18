@@ -603,7 +603,7 @@ export default function HomePage({ onOpenDemo, lang = 'fr' }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
             {/* COLONNE TEXTE (50 %) */}
             <div
-              className="lg:col-span-6 space-y-6 lg:pe-4"
+              className="lg:col-span-6 min-w-0 space-y-6 lg:pe-4"
               onMouseEnter={() => setIsCarouselHovered(true)}
               onMouseLeave={() => setIsCarouselHovered(false)}
             >
@@ -711,7 +711,7 @@ export default function HomePage({ onOpenDemo, lang = 'fr' }) {
             </div>
 
             {/* COLONNE CARROUSEL 3 CARTES (50 %) — dir="ltr" interne pour la géométrie des coordonnées X */}
-            <div className="lg:col-span-6" dir="ltr">
+            <div className="lg:col-span-6 min-w-0" dir="ltr">
               <div
                 onMouseEnter={() => setIsCarouselHovered(true)}
                 onMouseLeave={() => setIsCarouselHovered(false)}

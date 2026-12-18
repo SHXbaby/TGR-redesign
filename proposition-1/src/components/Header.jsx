@@ -444,7 +444,7 @@ export default function Header({ onOpenDemo, lang = 'fr', onChangeLang }) {
           <img
             src={tgrLogo}
             alt="Trésorerie Générale du Royaume"
-            className="h-11 sm:h-12 w-auto object-contain select-none"
+            className="h-10 xl:h-12 w-auto object-contain select-none"
           />
         </Link>
 
@@ -453,7 +453,7 @@ export default function Header({ onOpenDemo, lang = 'fr', onChangeLang }) {
           ref={navRef}
           dir={isAr ? 'rtl' : 'ltr'}
           aria-label={isAr ? 'القائمة الرئيسية' : 'Navigation principale'}
-          className="hidden lg:flex items-center gap-1 xl:gap-2"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1.5"
         >
           {menus.map((item) => {
             const active = isMenuActive(item);
@@ -467,8 +467,8 @@ export default function Header({ onOpenDemo, lang = 'fr', onChangeLang }) {
                     to={item.to}
                     end={item.end}
                     onClick={() => setOpenMenuId(null)}
-                    className={`relative py-2 px-2.5 xl:px-3 ${
-                      isAr ? 'text-[16px]' : 'text-[13px] xl:text-sm'
+                    className={`relative py-2 px-1.5 xl:px-2.5 ${
+                      isAr ? 'text-[14.5px] xl:text-[15.5px]' : 'text-[13px] xl:text-sm'
                     } font-semibold transition-colors duration-200 rounded-md whitespace-nowrap ${
                       active || isOpen ? 'text-[#0D4A38]' : 'text-[#111111] hover:text-[#0D4A38]'
                     }`}
@@ -485,7 +485,7 @@ export default function Header({ onOpenDemo, lang = 'fr', onChangeLang }) {
                       aria-label={
                         isAr ? `فتح قائمة ${item.label}` : `Ouvrir la liste ${item.label}`
                       }
-                      className={`p-1.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A38] ${
+                      className={`p-1 xl:p-1.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A38] ${
                         isOpen
                           ? 'bg-[#0D4A38]/10 text-[#C59638]'
                           : 'text-[#666666] hover:text-[#0D4A38] hover:bg-[#0D4A38]/8'
@@ -579,34 +579,34 @@ export default function Header({ onOpenDemo, lang = 'fr', onChangeLang }) {
               </div>
             );
           })}
-
-          {/* Sélecteur trilingue discret (FR / عربي / ⵜⵎⵣ) */}
-          <div
-            dir="ltr"
-            role="group"
-            aria-label={isAr ? 'تغيير اللغة' : 'Langue d’affichage'}
-            className="hidden lg:inline-flex items-center gap-0.5 mx-2 px-2 border-s border-black/10"
-          >
-            {LANG_OPTIONS.map((opt) => {
-              const selected = lang === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeLang && onChangeLang(opt.id)}
-                  aria-pressed={selected}
-                  className={`px-2 py-1 rounded text-[11px] font-bold transition-colors ${
-                    selected
-                      ? 'bg-[#0D4A38] text-white'
-                      : 'text-[#111111] hover:text-[#0D4A38] hover:bg-black/5'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
         </nav>
+
+        {/* Sélecteur trilingue discret (FR / عربي / ⵜⵎⵣ) — toujours ancré à droite sur desktop */}
+        <div
+          dir="ltr"
+          role="group"
+          aria-label={isAr ? 'تغيير اللغة' : 'Langue d’affichage'}
+          className="hidden lg:inline-flex items-center gap-0.5 shrink-0 pl-2 border-l border-black/10"
+        >
+          {LANG_OPTIONS.map((opt) => {
+            const selected = lang === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChangeLang && onChangeLang(opt.id)}
+                aria-pressed={selected}
+                className={`px-2 py-1 rounded text-[11px] font-bold transition-colors ${
+                  selected
+                    ? 'bg-[#0D4A38] text-white'
+                    : 'text-[#111111] hover:text-[#0D4A38] hover:bg-black/5'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Contrôles mobiles (sélecteur langue + menu burger) */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
