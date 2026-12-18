@@ -1,11 +1,12 @@
-// Données fictives locales — Prototype non officiel - exercice interne
-// Aucune API distante, aucun parcours réel d'authentification ou de paiement.
+// Données structurées à partir des rubriques publiques réelles du portail TGR
+// (Contenus de démonstration locaux — zéro publicité, zéro parcours réel de connexion/paiement)
+// Mention obligatoire : Prototype non officiel - exercice interne
 
 export const INSTITUTION_INFO = {
   nameFr: 'Trésorerie Générale du Royaume',
   nameAr: 'الخزينة العامة للمملكة',
   nameAmazigh: 'ⵜⴰⵎⵀⵍⴰ ⵜⴰⵎⴰⵜⴰⵢⵜ ⵏ ⵜⵖⵣⵉⵏⵜ',
-  ministry: 'Royaume du Maroc · Finances publiques',
+  ministry: 'Ministère de l’Économie et des Finances · Royaume du Maroc',
   address: 'Rue Al Andaloussia, Hay Riad, Rabat',
   postalBox: 'Boîte postale n° 21495 – Avenue Annakhil, Hay Riad, Rabat',
   phone: '05 37 57 81 90',
@@ -15,198 +16,437 @@ export const INSTITUTION_INFO = {
     'Simulation front-end interne (Wonderful & Co). Ce prototype n’est pas le portail officiel de la TGR et ne collecte aucune donnée personnelle ou bancaire.',
 };
 
+// Présentation institutionnelle & missions statutaires (exigées sur Accueil par le cahier des charges)
+export const INSTITUTION_MISSIONS = [
+  {
+    id: 'tutelle',
+    code: '01',
+    title: 'Ancrage institutionnel & tutelle',
+    description:
+      'Direction clé du Ministère de l’Économie et des Finances, la TGR assure depuis plus d’un siècle la régularité et la modernisation de la gestion des deniers publics du Royaume.',
+  },
+  {
+    id: 'recouvrement',
+    code: '02',
+    title: 'Recouvrement des créances publiques',
+    description:
+      'Prise en charge et recouvrement des impôts locaux, taxes territoriales, amendes et créances publiques via un réseau territorial et des canaux de paiement dématérialisés.',
+  },
+  {
+    id: 'depenses',
+    code: '03',
+    title: 'Contrôle & paiement des dépenses publiques',
+    description:
+      'Contrôle de régularité des engagements, règlement des marchés publics et traitement centralisé de la paie des fonctionnaires et des collectivités territoriales.',
+  },
+  {
+    id: 'finances-locales',
+    code: '04',
+    title: 'Comptabilité publique, Banque TGR & statistiques',
+    description:
+      'Tenue de la comptabilité générale de l’État et des collectivités, services bancaires publics et publication mensuelle des statistiques des finances publiques et locales.',
+  },
+];
+
+// Services phares issus du portail E-Services TGR (mode démonstration sécurisé sans collecte réelle)
+export const ESERVICES_HIGHLIGHTS = [
+  {
+    id: 'verification-attestation',
+    tag: 'Destinataire d’attestation',
+    title: 'Vérifier l’authenticité d’une attestation (QR / Code)',
+    description:
+      'Contrôle public d’authenticité des documents délivrés par la TGR par scan du code QR ou saisie du code de vérification.',
+    demoNote:
+      'Dans le portail officiel E-Services, ce module public permet de vérifier une attestation TGR via son QR code ou son code de vérification. Aucun téléversement de fichier réel n’est actif dans cette maquette.',
+  },
+  {
+    id: 'paiement-multicanal',
+    tag: 'Contribuable · E-Services',
+    title: 'Paiement multi-canal & panier fiscal',
+    description:
+      'Consultation par référence de paiement et regroupement de plusieurs avis pour un règlement global sécurisé.',
+    demoNote:
+      'Le module réel de paiement multi-canal (référence de paiement, montant et contrôle anti-robot) est désactivé par sécurité dans ce prototype interne.',
+  },
+  {
+    id: 'suivi-virement',
+    tag: 'Contribuable · Banque',
+    title: 'Suivi de virement bancaire',
+    description:
+      'Consultation de l’état d’avancement d’un virement bancaire à partir de votre référence de virement et date d’opération.',
+    demoNote:
+      'La recherche par RIB et référence de virement bancaire nécessite le système réel et n’est pas activée dans ce prototype front-end.',
+  },
+];
+
+// Guides bilingues (FR / AR) issus de la rubrique « Guides » du portail E-Services TGR
+export const ESERVICES_GUIDES = [
+  {
+    id: 'guide-4t',
+    ref: 'GUIDE-4T',
+    titleFr: 'Introduction du module 4T',
+    titleAr: 'مقدمة حول وحدة 4T',
+    summary: 'Prise en main générale du portail E-Services et des démarches liées aux taxes territoriales.',
+  },
+  {
+    id: 'guide-inscription',
+    ref: 'GUIDE-COMPTE',
+    titleFr: 'Création de compte & Inscription',
+    titleAr: 'التسجيل وإنشاء الحساب',
+    summary: 'Étapes d’inscription, validation de l’identité usager et récupération d’identifiant.',
+  },
+  {
+    id: 'guide-email',
+    ref: 'GUIDE-EMAIL',
+    titleFr: 'Changement d’adresse e-mail',
+    titleAr: 'تغيير العنوان الإلكتروني',
+    summary: 'Procédure sécurisée pour mettre à jour votre adresse électronique de contact.',
+  },
+  {
+    id: 'guide-password',
+    ref: 'GUIDE-MDP',
+    titleFr: 'Changement & réinitialisation du mot de passe',
+    titleAr: 'تغيير القن السري',
+    summary: 'Modifier votre mot de passe périodiquement ou réinitialiser un accès oublié.',
+  },
+  {
+    id: 'guide-2fa',
+    ref: 'GUIDE-2FA',
+    titleFr: 'Authentification à deux facteurs (2FA)',
+    titleAr: 'التحقق بخطوتين (2FA)',
+    summary: 'Activation et utilisation de la double authentification pour renforcer la sécurité du compte.',
+  },
+];
+
+// Annuaire du réseau territorial TGR (données locales de démonstration)
+export const REGIONAL_ANNUAIRE = [
+  {
+    id: 'ann-rabat',
+    region: 'Rabat-Salé-Kénitra',
+    city: 'Rabat',
+    office: 'Siège Central & Trésorerie Préfectorale de Rabat',
+    address: 'Rue Al Andaloussia, Hay Riad, Rabat',
+    phone: '05 37 57 81 90',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-casa',
+    region: 'Casablanca-Settat',
+    city: 'Casablanca',
+    office: 'Trésorerie Régionale de Casablanca-Anfa',
+    address: 'Quartier administratif, Avenue des FAR, Casablanca (démo)',
+    phone: '05 22 00 01 10 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-tanger',
+    region: 'Tanger-Tétouan-Al Hoceïma',
+    city: 'Tanger',
+    office: 'Trésorerie Régionale de Tanger-Assilah',
+    address: 'Boulevard Mohammed V, Tanger (démo)',
+    phone: '05 39 00 02 20 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-marrakech',
+    region: 'Marrakech-Safi',
+    city: 'Marrakech',
+    office: 'Trésorerie Régionale de Marrakech-Ménara',
+    address: 'Avenue Mohammed VI, Guéliz, Marrakech (démo)',
+    phone: '05 24 00 03 30 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-fes',
+    region: 'Fès-Meknès',
+    city: 'Fès',
+    office: 'Trésorerie Régionale de Fès',
+    address: 'Avenue Hassan II, Ville Nouvelle, Fès (démo)',
+    phone: '05 35 00 04 40 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-agadir',
+    region: 'Souss-Massa',
+    city: 'Agadir',
+    office: 'Trésorerie Régionale d’Agadir Ida-Outanane',
+    address: 'Avenue du Prince Moulay Abdellah, Agadir (démo)',
+    phone: '05 28 00 05 50 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-oujda',
+    region: 'Oriental',
+    city: 'Oujda',
+    office: 'Trésorerie Régionale d’Oujda-Angad',
+    address: 'Boulevard Zerktouni, Oujda (démo)',
+    phone: '05 36 00 06 60 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+  {
+    id: 'ann-laayoune',
+    region: 'Laâyoune-Sakia El Hamra',
+    city: 'Laâyoune',
+    office: 'Trésorerie Régionale de Laâyoune',
+    address: 'Avenue de la Mecque, Laâyoune (démo)',
+    phone: '05 28 00 07 70 (démo)',
+    hours: 'Lun–Ven · 08h30 – 16h30',
+  },
+];
+
 export const QUICK_SERVICES = [
   {
     id: 'paiement-en-ligne',
-    title: 'Paiement en ligne des impôts et taxes',
-    subtitle: 'Taxe d’habitation & TSC, Taxe professionnelle, Amendes radars fixes',
+    title: 'Paiement en ligne',
+    subtitle:
+      'Taxe d’habitation et Taxe de services communaux, Taxe professionnelle, Amendes transactionnelles forfaitaires (Radars fixes).',
     category: 'Téléservice',
     badge: 'Démo',
     demoNote:
-      'Le parcours réel de télépaiement bancaire (CMI / partenaires) est volontairement désactivé dans ce prototype front-end non officiel.',
-    icon: 'credit-card',
+      'Le parcours réel de télépaiement bancaire (TH/TSC, Taxe professionnelle, Radars fixes) est volontairement désactivé dans ce prototype front-end non officiel.',
   },
   {
     id: 'avis-imposition',
-    title: 'Avis d’imposition non reçu',
-    subtitle: 'Consulter les références d’un avis d’imposition local (TH / TSC)',
+    title: 'Avis d’imposition',
+    subtitle: 'Vous n’avez pas reçu votre avis d’imposition ? Consultez les démarches dédiées.',
     category: 'Consultation',
     badge: 'Démo',
     demoNote:
-      'La consultation nominative d’un avis d’imposition nécessite une connexion sécurisée au système réel et n’est pas active dans cette maquette.',
-    icon: 'file-search',
+      'La recherche nominative d’un avis d’imposition non reçu nécessite une connexion sécurisée au système réel et n’est pas active dans cette maquette.',
   },
   {
     id: 'quittances',
     title: 'Téléchargement de quittances',
-    subtitle: 'Récupérer un justificatif de paiement électronique',
+    subtitle: 'Éditer et télécharger vos quittances électroniques après règlement.',
     category: 'Justificatif',
     badge: 'Démo',
     demoNote:
-      'La délivrance de quittances officielles est hors périmètre de cet exercice interne. Des documents de démonstration sont disponibles dans la rubrique Documentation.',
-    icon: 'receipt',
+      'La délivrance de quittances officielles est hors périmètre de cet exercice interne. Des fiches de démonstration sont téléchargeables dans la page Documentation.',
   },
   {
     id: 'espace-teleservices',
     title: 'Connexion à vos Téléservices',
-    subtitle: 'Accès espace personnel, banque TGR et suivi des dossiers',
+    subtitle: 'Accès espace personnel, services bancaires TGR et suivi de vos démarches.',
     category: 'Espace privé',
     badge: 'Hors périmètre',
     demoNote:
-      'Conformément au cahier des charges, aucun formulaire de connexion réel ni compte utilisateur n’est implémenté dans ce prototype public.',
-    icon: 'lock',
+      'Conformément au cahier des charges, aucun parcours réel d’authentification ou d’inscription n’est activé dans ce prototype public.',
   },
 ];
 
+// Les 7 profils exacts issus du menu « Accès personnalisés » du portail TGR
 export const USER_PROFILES = [
   {
-    id: 'citoyen',
-    label: 'Citoyens & Contribuables',
-    shortLabel: 'Citoyens',
+    id: 'contribuable',
+    label: 'Contribuable',
+    shortLabel: 'Contribuable',
     summary:
-      'Régler vos taxes locales, comprendre votre avis d’imposition et consulter les guides pratiques du contribuable.',
+      'Réglez vos impôts locaux (Taxe d’habitation, TSC), consultez un avis non reçu, téléchargez une quittance ou préparez une réclamation.',
     actions: [
       {
-        title: 'Taxe d’habitation et taxe de services communaux',
-        description: 'Comprendre les échéances, modalités de règlement et justificatifs.',
+        title: 'Paiement en ligne : TH, TSC & Radars fixes',
+        description: 'Modalités de règlement des taxes locales et amendes transactionnelles forfaitaires.',
         type: 'demo',
-        demoDetail: 'Accès au simulateur / télépaiement désactivé dans ce prototype interne.',
+        demoDetail: 'Le télépaiement réel est désactivé dans ce prototype interne.',
       },
       {
-        title: 'Amendes transactionnelles forfaitaires (Radars)',
-        description: 'Informations sur la procédure de règlement et de réclamation.',
+        title: 'Fiscalité et recouvrement — Textes & guides',
+        description: 'Consulter les textes réglementaires et guides pratiques du contribuable.',
         type: 'route',
-        to: '/informations-pratiques',
+        to: '/documentation?cat=Fiscalit%C3%A9%20et%20recouvrement',
       },
       {
-        title: 'Formulaires et guides du contribuable',
-        description: 'Accéder au catalogue local de formulaires de démonstration.',
+        title: 'Préparer une réclamation contribuable',
+        description: 'Pièces à préparer : identifiant fiscal et numéro d’article.',
         type: 'route',
-        to: '/documentation?cat=Formulaires%20%26%20Guides',
+        to: '/informations-pratiques#reclamations',
       },
     ],
   },
   {
     id: 'entreprise',
-    label: 'Entreprises & Fournisseurs',
-    shortLabel: 'Entreprises',
+    label: 'Entreprise',
+    shortLabel: 'Entreprise',
     summary:
-      'Suivre la réglementation des marchés publics, la commande publique et les obligations fiscales locales.',
+      'Accédez à la réglementation des marchés publics, aux obligations de taxe professionnelle et à la dématérialisation des dépenses publiques.',
     actions: [
       {
-        title: 'Commande publique & marchés de l’État',
-        description: 'Consulter les rapports annuels et textes réglementaires.',
+        title: 'Marchés publics & textes réglementaires',
+        description: 'Décrets, codes et tableaux de bord de la commande publique.',
         type: 'route',
-        to: '/documentation?cat=Textes%20r%C3%A9glementaires',
+        to: '/documentation?cat=March%C3%A9s%20publics',
       },
       {
         title: 'Taxe professionnelle & attestations',
-        description: 'Modalités d’obtention et télépaiement professionnel.',
+        description: 'Règlement en ligne et démarches fiscales professionnelles.',
         type: 'demo',
         demoDetail: 'Le portail entreprise authentifié est hors périmètre de cette démo publique.',
       },
       {
-        title: 'Dématérialisation des pièces de dépenses',
-        description: 'Notes d’orientation sur les échanges numériques avec les comptables publics.',
+        title: 'Dépenses publiques & règlement des marchés',
+        description: 'Informations pratiques sur le paiement des dépenses de l’État.',
         type: 'route',
-        to: '/actualites',
+        to: '/informations-pratiques',
       },
     ],
   },
   {
     id: 'fonctionnaire',
-    label: 'Fonctionnaires & DRH',
-    shortLabel: 'Fonctionnaires',
+    label: 'Fonctionnaire',
+    shortLabel: 'Fonctionnaire',
     summary:
-      'Accéder aux informations relatives à la paie publique, aux référentiels statutaires et à la banque TGR.',
+      'Retrouvez les informations relatives à la paie, à la situation administrative, aux dépenses de personnel et aux réclamations fonctionnaires.',
     actions: [
       {
-        title: 'Espace fonctionnaires & attestations',
-        description: 'Consultation des bulletins de paie et situation administrative.',
-        type: 'demo',
-        demoDetail: 'L’espace fonctionnaire authentifié n’est pas connecté dans ce prototype.',
-      },
-      {
-        title: 'Guides DRH & traitement de la paie',
-        description: 'Documentation technique sur les procédures dématérialisées.',
+        title: 'Dépenses de personnel — Textes & circulaires',
+        description: 'Référentiels réglementaires applicables à la paie des agents publics.',
         type: 'route',
-        to: '/documentation?cat=Formulaires%20%26%20Guides',
+        to: '/documentation?cat=D%C3%A9penses%20de%20personnel',
       },
       {
-        title: 'Services bancaires TGR (Banque en ligne)',
-        description: 'Informations générales sur la tenue de comptes des particuliers.',
+        title: 'Espace fonctionnaires (Téléservices)',
+        description: 'Consultation des attestations et suivi de situation administrative.',
         type: 'demo',
-        demoDetail: 'Le portail Banque en ligne est un service authentifié exclu de cette maquette.',
+        demoDetail: 'L’espace fonctionnaire authentifié est exclu de cette maquette publique.',
+      },
+      {
+        title: 'Réclamation paie ou situation administrative',
+        description: 'Identifiants requis : matricule PPR et numéro de CIN.',
+        type: 'route',
+        to: '/informations-pratiques#reclamations',
       },
     ],
   },
   {
     id: 'collectivite',
-    label: 'Collectivités & Ordonnateurs',
-    shortLabel: 'Collectivités',
+    label: 'Collectivité territoriale',
+    shortLabel: 'Collectivité',
     summary:
-      'Piloter l’exécution budgétaire locale, consulter les statistiques des finances locales et les circulaires.',
+      'Suivez les bulletins mensuels des finances locales, les textes des collectivités territoriales et le système de paie wadef @ujour.',
     actions: [
       {
-        title: 'Bulletins des finances locales',
+        title: 'Bulletin mensuel des statistiques des finances locales',
         description: 'Indicateurs mensuels des recettes et dépenses des collectivités.',
         type: 'route',
-        to: '/documentation?cat=Finances%20locales',
+        to: '/documentation?section=Bulletins',
+      },
+      {
+        title: 'Système de paie wadef @ujour',
+        description: 'Généralisation de la prise en charge de la paie du personnel territorial.',
+        type: 'route',
+        to: '/actualites',
+      },
+      {
+        title: 'Collectivités territoriales — Textes & codes',
+        description: 'Cadre législatif et comptable des collectivités locales.',
+        type: 'route',
+        to: '/documentation?cat=Collectivit%C3%A9s%20territoriales',
+      },
+    ],
+  },
+  {
+    id: 'ordonnateur',
+    label: 'Ordonnateur',
+    shortLabel: 'Ordonnateur',
+    summary:
+      'Consultez les règles de comptabilité publique, la dématérialisation des pièces justificatives et les rapports d’exécution de la Loi de Finances.',
+    actions: [
+      {
+        title: 'Comptabilité publique & réglementation',
+        description: 'Textes législatifs, codes et normes d’exécution budgétaire.',
+        type: 'route',
+        to: '/documentation?cat=Comptabilit%C3%A9%20publique',
+      },
+      {
+        title: 'Rapports sur l’exécution de la Loi de Finances',
+        description: 'Synthèses périodiques et tableaux de bord budgétaires.',
+        type: 'route',
+        to: '/documentation?cat=Rapports%20%26%20Loi%20de%20Finances',
       },
       {
         title: 'Gestion Intégrée de la Dépense (GID)',
-        description: 'Référentiels d’exécution budgétaire et suivi des ordonnateurs.',
+        description: 'Accès applicatif réservé aux ordonnateurs habilités.',
         type: 'demo',
-        demoDetail: 'L’accès applicatif GID est réservé aux ordonnateurs habilités (hors démo).',
+        demoDetail: 'La plateforme GID est un environnement interne hors périmètre démo.',
+      },
+    ],
+  },
+  {
+    id: 'drh',
+    label: 'DRH d’une administration',
+    shortLabel: 'DRH',
+    summary:
+      'Pilotez la dématérialisation des pièces justificatives des dépenses de personnel de l’État et des collectivités territoriales.',
+    actions: [
+      {
+        title: 'Dépenses de personnel — Textes & circulaires',
+        description: 'Procédures de prise en charge et échanges numériques RH-TGR.',
+        type: 'route',
+        to: '/documentation?cat=D%C3%A9penses%20de%20personnel',
       },
       {
-        title: 'Système de paie des collectivités territoriales',
-        description: 'Actualités sur la généralisation du suivi numérique de la paie.',
+        title: 'Dématérialisation des pièces de paie',
+        description: 'Actualités sur la suppression des échanges papier entre administrations.',
         type: 'route',
         to: '/actualites',
+      },
+      {
+        title: 'Informations pratiques — Fonctionnaires',
+        description: 'Guides d’accompagnement et procédures courantes RH.',
+        type: 'route',
+        to: '/informations-pratiques',
+      },
+    ],
+  },
+  {
+    id: 'banque',
+    label: 'Client de la banque TGR',
+    shortLabel: 'Banque TGR',
+    summary:
+      'Retrouvez les informations pratiques sur les services bancaires de la Trésorerie, les Bons du Trésor et les modalités de réclamation.',
+    actions: [
+      {
+        title: 'Banque en ligne TGR (Accès privé)',
+        description: 'Consultation de compte, relevés bancaires et services dédiés.',
+        type: 'demo',
+        demoDetail: 'Le service Banque en ligne nécessite une authentification exclue de la démo.',
+      },
+      {
+        title: 'Informations pratiques — Banque & Bons du Trésor',
+        description: 'Présentation des produits bancaires publics et démarches au guichet.',
+        type: 'route',
+        to: '/informations-pratiques',
+      },
+      {
+        title: 'Réclamation client banque TGR',
+        description: 'Préparer votre RIB pour le suivi de toute demande bancaire.',
+        type: 'route',
+        to: '/informations-pratiques#reclamations',
       },
     ],
   },
 ];
 
-export const KEY_FIGURES = [
-  {
-    id: 'recettes',
-    label: 'Recettes ordinaires (exemple)',
-    value: '+7,4 %',
-    period: 'À fin novembre 2026 · données fictives',
-    detail: 'Progression portée par les impôts directs et droits de douane.',
-  },
-  {
-    id: 'finances-locales',
-    label: 'Bulletins publiés',
-    value: '24 / an',
-    period: 'Finances publiques & locales',
-    detail: 'Publication mensuelle accessible en format structuré et téléchargeable.',
-  },
-  {
-    id: 'delai',
-    label: 'Dématérialisation',
-    value: '100 %',
-    period: 'Objectif parcours publics 2026',
-    detail: 'Réduction progressive des pièces papier dans la chaîne de dépense.',
-  },
-  {
-    id: 'reseau',
-    label: 'Réseau territorial',
-    value: '12 régions',
-    period: 'Trésoreries régionales & perceptions',
-    detail: 'Couverture nationale au service des citoyens et ordonnateurs.',
-  },
+// Les 4 grandes rubriques officielles de « Documentation et publications » (+ Formulaires à télécharger)
+export const DOCUMENT_SECTIONS = [
+  'Toutes les sections',
+  'Textes législatifs et réglementaires',
+  'Publications',
+  'Bulletins',
+  'Formulaires',
 ];
 
 export const DOCUMENT_CATEGORIES = [
   'Toutes les catégories',
-  'Bulletins statistiques',
-  'Finances locales',
-  'Textes réglementaires',
-  'Rapports & Études',
-  'Formulaires & Guides',
+  'Bulletins',
+  'Marchés publics',
+  'Collectivités territoriales',
+  'Fiscalité et recouvrement',
+  'Comptabilité publique',
+  'Dépenses de personnel',
+  'Rapports & Loi de Finances',
+  'Brochures, Codes & Guides',
+  'Formulaires à télécharger',
 ];
 
 export const DOCUMENT_YEARS = ['Toutes les années', '2026', '2025', '2024', '2023'];
@@ -215,268 +455,433 @@ export const DOCUMENTS = [
   {
     id: 'doc-01',
     ref: 'BSFP-2026-11',
-    title: 'Bulletin mensuel de statistiques des finances publiques — Novembre 2026',
-    category: 'Bulletins statistiques',
+    section: 'Bulletins',
+    category: 'Bulletins',
+    title: 'Bulletin mensuel des statistiques des finances publiques — Fin novembre 2026',
     year: '2026',
     date: 'Décembre 2026',
     format: 'PDF',
     size: '1,8 Mo',
     featured: true,
     summary:
-      'Synthèse fictive de démonstration présentant l’évolution des recettes ordinaires, des dépenses de fonctionnement, des dépenses d’investissement et du solde budgétaire à fin novembre 2026.',
+      'Progression des recettes ordinaires de 7,4 % portée par les impôts directs (+12,9 %), les droits de douane (+11,1 %), les impôts indirects (+5,5 %) et les droits d’enregistrement et de timbre (+8,3 %), conjuguée à la baisse des recettes non fiscales (-17,4 %).',
     highlights: [
-      'Évolution mensuelle des recettes fiscales et non fiscales',
-      'Exécution des dépenses ordinaires et d’investissement',
-      'Situation des comptes spéciaux du Trésor',
+      'Recettes ordinaires : +7,4 % à fin novembre 2026',
+      'Impôts directs : +12,9 % · Droits de douane : +11,1 %',
+      'Impôts indirects : +5,5 % · Enregistrement et timbre : +8,3 %',
     ],
   },
   {
     id: 'doc-02',
     ref: 'BSFL-2026-10',
-    title: 'Bulletin mensuel de statistiques des finances locales — Octobre 2026',
-    category: 'Finances locales',
+    section: 'Bulletins',
+    category: 'Bulletins',
+    title: 'Bulletin mensuel des statistiques des finances locales — Fin octobre 2026',
     year: '2026',
     date: 'Novembre 2026',
     format: 'PDF',
     size: '1,4 Mo',
     featured: true,
     summary:
-      'Panorama mensuel (données de démonstration) des ressources propres des collectivités territoriales, de la part de TVA transférée et de l’exécution budgétaire régionale.',
+      'Situation mensuelle des recettes propres des collectivités territoriales, des ressources transférées et de l’exécution des dépenses locales (fiche de démonstration).',
     highlights: [
-      'Recettes gérées par les collectivités territoriales',
-      'Dépenses d’équipement par niveau territorial',
-      'Excédents globaux dégagés à fin octobre 2026',
+      'Recettes gérées par l’État et par les collectivités territoriales',
+      'Exécution des budgets de fonctionnement et d’équipement',
+      'Excédents globaux dégagés par les collectivités locales',
     ],
   },
   {
     id: 'doc-03',
-    ref: 'REG-2026-04',
-    title: 'Circulaire relative à la dématérialisation des pièces justificatives de dépenses',
-    category: 'Textes réglementaires',
+    ref: 'MP-2026-04',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Marchés publics',
+    title: 'Décret et textes d’application relatifs aux marchés publics',
     year: '2026',
     date: 'Septembre 2026',
-    format: 'PDF',
-    size: '920 Ko',
-    featured: false,
-    summary:
-      'Document cadre fictif précisant les standards d’échange électronique entre ordonnateurs et comptables publics pour accélérer le règlement des dépenses publiques.',
-    highlights: [
-      'Format normalisé des bordereaux numériques',
-      'Archivage à valeur probante',
-      'Calendrier de déploiement auprès des administrations',
-    ],
-  },
-  {
-    id: 'doc-04',
-    ref: 'GUIDE-2026-02',
-    title: 'Guide pratique du contribuable : comprendre la taxe d’habitation et la TSC',
-    category: 'Formulaires & Guides',
-    year: '2026',
-    date: 'Juin 2026',
-    format: 'PDF',
-    size: '640 Ko',
-    featured: false,
-    summary:
-      'Fiche pédagogique expliquant le calendrier fiscal, les modalités de consultation de l’avis d’imposition et les canaux de règlement disponibles.',
-    highlights: [
-      'Dates clés de paiement et majorations éventuelles',
-      'Pièces à fournir en cas de demande de renseignement',
-      'Exemples de lecture d’un avis d’imposition',
-    ],
-  },
-  {
-    id: 'doc-05',
-    ref: 'OMCP-2026-01',
-    title: 'Tableau de bord semestriel de la commande publique — S1 2026',
-    category: 'Rapports & Études',
-    year: '2026',
-    date: 'Juillet 2026',
-    format: 'CSV',
-    size: '410 Ko',
-    featured: false,
-    summary:
-      'Jeu de données ouvert (exemple fictif) synthétisant la répartition sectorielle et régionale des marchés publics attribués au premier semestre 2026.',
-    highlights: [
-      'Répartition par nature : travaux, fournitures, services',
-      'Part des PME dans la commande publique',
-      'Délais moyens d’attribution observés',
-    ],
-  },
-  {
-    id: 'doc-06',
-    ref: 'BSFP-2025-12',
-    title: 'Bilan annuel d’exécution budgétaire des finances publiques — Exercice 2025',
-    category: 'Bulletins statistiques',
-    year: '2025',
-    date: 'Février 2026',
-    format: 'PDF',
-    size: '3,2 Mo',
-    featured: false,
-    summary:
-      'Synthèse consolidée (exemple fictif) retraçant les grands équilibres de l’exercice budgétaire 2025 et les principaux ratios financiers publics.',
-    highlights: [
-      'Synthèse annuelle des recettes et charges du Trésor',
-      'Comparaison pluriannuelle 2023–2025',
-      'Annexes méthodologiques et glossaire budgétaire',
-    ],
-  },
-  {
-    id: 'doc-07',
-    ref: 'FORM-2025-09',
-    title: 'Formulaire type de demande de renseignement ou de duplicata de quittance',
-    category: 'Formulaires & Guides',
-    year: '2025',
-    date: 'Octobre 2025',
-    format: 'DOCX',
-    size: '280 Ko',
-    featured: false,
-    summary:
-      'Modèle de formulaire de démonstration illustrant les informations habituellement requises pour une démarche auprès d’une perception locale.',
-    highlights: [
-      'Liste des justificatifs d’identité et références fiscales',
-      'Notice explicative de dépôt au guichet',
-      'Exemple non officiel à usage pédagogique uniquement',
-    ],
-  },
-  {
-    id: 'doc-08',
-    ref: 'REG-2025-07',
-    title: 'Décret et notes d’application sur la réforme des marchés publics',
-    category: 'Textes réglementaires',
-    year: '2025',
-    date: 'Mai 2025',
     format: 'PDF',
     size: '2,1 Mo',
     featured: false,
     summary:
-      'Recueil synthétique (fictif) des principales dispositions encadrant la transparence, la concurrence et la dématérialisation des appels d’offres.',
+      'Recueil synthétique des règles de passation, de transparence, de dématérialisation et de suivi des délais de paiement de la commande publique.',
     highlights: [
-      'Soumission électronique obligatoire',
-      'Préférence nationale et accès des coopératives / PME',
-      'Mécanismes de suivi des délais de paiement',
+      'Procédures de soumission électronique sur le portail national',
+      'Accès des PME, coopératives et auto-entrepreneurs',
+      'Contrôle et suivi des délais de règlement',
     ],
   },
   {
-    id: 'doc-09',
-    ref: 'BSFL-2025-06',
-    title: 'Rapport comparatif des finances des collectivités territoriales 2025',
-    category: 'Finances locales',
-    year: '2025',
-    date: 'Août 2025',
+    id: 'doc-04',
+    ref: 'FISC-2026-02',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Fiscalité et recouvrement',
+    title: 'Textes réglementaires sur la fiscalité locale et le recouvrement des créances publiques',
+    year: '2026',
+    date: 'Juin 2026',
     format: 'PDF',
-    size: '2,5 Mo',
+    size: '1,2 Mo',
     featured: false,
     summary:
-      'Analyse thématique fictive de l’autonomie financière des communes, préfectures et régions sur la période 2024–2025.',
+      'Dispositions applicables à la taxe d’habitation, la taxe de services communaux, la taxe professionnelle et au recouvrement amiable et forcé.',
     highlights: [
-      'Structure des recettes fiscales locales',
-      'Taux d’engagement des budgets d’investissement',
-      'Indicateurs régionaux agrégés',
+      'Règles d’émission et de mise en recouvrement des rôles',
+      'Modalités de paiement en ligne et délivrance des quittances',
+      'Voies de réclamation et critères de recevabilité',
     ],
   },
   {
-    id: 'doc-10',
-    ref: 'ETUDE-2024-11',
-    title: 'Étude sur la modernisation de la gestion intégrée de la dépense publique',
-    category: 'Rapports & Études',
-    year: '2024',
-    date: 'Novembre 2024',
+    id: 'doc-05',
+    ref: 'RLF-2026-S1',
+    section: 'Publications',
+    category: 'Rapports & Loi de Finances',
+    title: 'Rapport sur l’exécution de la Loi de Finances & Tableaux de bord — 2026',
+    year: '2026',
+    date: 'Août 2026',
+    format: 'PDF',
+    size: '2,6 Mo',
+    featured: false,
+    summary:
+      'Présentation consolidée de l’exécution budgétaire de l’État, des comptes spéciaux du Trésor et des principaux tableaux de bord financiers.',
+    highlights: [
+      'Suivi de l’exécution des crédits ouverts par la Loi de Finances',
+      'Tableaux de bord mensuels et trimestriels',
+      'Analyse des grands équilibres de trésorerie',
+    ],
+  },
+  {
+    id: 'doc-06',
+    ref: 'DP-2026-03',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Dépenses de personnel',
+    title: 'Circulaire relative à la dématérialisation des pièces justificatives des dépenses de personnel',
+    year: '2026',
+    date: 'Avril 2026',
+    format: 'PDF',
+    size: '940 Ko',
+    featured: false,
+    summary:
+      'Normalisation des échanges électroniques entre les directions des ressources humaines et les services de la TGR pour limiter le support papier.',
+    highlights: [
+      'Transmission numérique des actes de paie et justificatifs',
+      'Généralisation aux collectivités territoriales (wadef @ujour)',
+      'Traçabilité et réduction des délais de traitement',
+    ],
+  },
+  {
+    id: 'doc-07',
+    ref: 'CP-2025-11',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Comptabilité publique',
+    title: 'Règlement général de la comptabilité publique et notes d’application',
+    year: '2025',
+    date: 'Novembre 2025',
+    format: 'PDF',
+    size: '2,4 Mo',
+    featured: false,
+    summary:
+      'Principes fondamentaux de séparation des ordonnateurs et des comptables publics, contrôle de régularité et reddition des comptes.',
+    highlights: [
+      'Attributions des ordonnateurs et des comptables publics',
+      'Contrôle modulé de la dépense publique',
+      'Tenue de la comptabilité générale de l’État',
+    ],
+  },
+  {
+    id: 'doc-08',
+    ref: 'CT-2025-08',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Collectivités territoriales',
+    title: 'Textes relatifs à la gestion financière et comptable des collectivités territoriales',
+    year: '2025',
+    date: 'Août 2025',
     format: 'PDF',
     size: '1,9 Mo',
     featured: false,
     summary:
-      'Retour d’expérience (document fictif) sur l’interopérabilité des plateformes publiques et la réduction des délais de traitement comptable.',
+      'Cadre budgétaire et comptable applicable aux régions, préfectures, provinces et communes du Royaume.',
     highlights: [
-      'Bilan des chantiers de dématérialisation',
-      'Qualité de service perçue par les ordonnateurs',
-      'Feuille de route 2025–2027',
+      'Préparation, vote et exécution des budgets locaux',
+      'Contrôle de la dépense locale',
+      'Accompagnement par le réseau des trésoriers préfectoraux',
+    ],
+  },
+  {
+    id: 'doc-09',
+    ref: 'RA-2025-12',
+    section: 'Publications',
+    category: 'Rapports & Loi de Finances',
+    title: 'Rapport d’activité annuel & Revues de la Trésorerie Générale du Royaume 2025',
+    year: '2025',
+    date: 'Février 2026',
+    format: 'PDF',
+    size: '3,4 Mo',
+    featured: false,
+    summary:
+      'Bilan annuel des réalisations de la TGR, modernisation des téléservices, coopération internationale et revues thématiques.',
+    highlights: [
+      'Bilan des chantiers de transformation numérique',
+      'Indicateurs de performance du réseau comptable',
+      'Sélection d’articles de revues sur les finances publiques',
+    ],
+  },
+  {
+    id: 'doc-10',
+    ref: 'BROCH-2025-05',
+    section: 'Publications',
+    category: 'Brochures, Codes & Guides',
+    title: 'Brochures, dépliants et guide d’utilisation du dispositif Réclamations en ligne',
+    year: '2025',
+    date: 'Mai 2025',
+    format: 'PDF',
+    size: '680 Ko',
+    featured: false,
+    summary:
+      'Guide pratique à destination des usagers détaillant les engagements de réponse, la traçabilité et les références à renseigner par profil.',
+    highlights: [
+      'Délivrance systématique d’un accusé de réception',
+      'Liste des identifiants requis (RIB, IF, PPR/CIN, n° pension)',
+      'Critères de recevabilité et suivi des délais',
     ],
   },
   {
     id: 'doc-11',
-    ref: 'CHARTE-2024-03',
-    title: 'Charte Iltizam & Code de déontologie des services du Trésor',
-    category: 'Textes réglementaires',
+    ref: 'CODE-2024-03',
+    section: 'Textes législatifs et réglementaires',
+    category: 'Brochures, Codes & Guides',
+    title: 'Codes de référence & Charte Iltizam de déontologie',
     year: '2024',
     date: 'Mars 2024',
     format: 'PDF',
-    size: '780 Ko',
+    size: '1,1 Mo',
     featured: false,
     summary:
-      'Engagements de qualité d’accueil, d’intégrité, d’écoute et de transparence envers les usagers du service public financier.',
+      'Recueil des codes usuels des finances publiques et engagements éthiques d’accueil, d’ouverture et de transparence.',
     highlights: [
-      'Principes d’éthique et d’impartialité',
-      'Engagements sur l’accueil physique et numérique',
-      'Traitement diligent des requêtes citoyennes',
+      'Code de recouvrement des créances publiques (synthèse démo)',
+      'Engagements de la Charte Iltizam envers les usagers',
+      'Principes de neutralité et d’intégrité',
     ],
   },
   {
     id: 'doc-12',
     ref: 'BSFP-2023-12',
-    title: 'Rétrospective statistique des finances publiques — Année 2023',
-    category: 'Bulletins statistiques',
+    section: 'Bulletins',
+    category: 'Bulletins',
+    title: 'Archive — Rétrospective des bulletins de statistiques des finances publiques 2023',
     year: '2023',
     date: 'Janvier 2024',
     format: 'PDF',
     size: '2,9 Mo',
     featured: false,
     summary:
-      'Archive documentaire de démonstration permettant de tester les filtres multi-années dans le catalogue de publications.',
+      'Archive documentaire locale permettant de tester le filtrage multi-années sur les séries statistiques antérieures.',
     highlights: [
-      'Séries longues sur les recettes ordinaires',
-      'Évolution de la structure des dépenses',
-      'Données historiques archivées',
+      'Séries statistiques annuelles 2023',
+      'Évolution comparée des recettes et charges',
+      'Archive locale de démonstration',
+    ],
+  },
+  {
+    id: 'doc-13',
+    ref: 'FORM-2026-AVIS',
+    section: 'Formulaires',
+    category: 'Formulaires à télécharger',
+    title: 'Formulaire — Demande de duplicata d’avis d’imposition (TH / TSC / TP)',
+    year: '2026',
+    date: 'Janvier 2026',
+    format: 'PDF',
+    size: '210 Ko',
+    featured: false,
+    summary:
+      'Modèle de fiche pratique à préparer en cas de non-réception d’avis d’imposition avant dépôt au guichet de votre perception.',
+    highlights: [
+      'Identification du contribuable et n° d’article',
+      'Pièces justificatives usuelles à joindre',
+      'Modèle local de démonstration téléchargeable',
+    ],
+  },
+  {
+    id: 'doc-14',
+    ref: 'FORM-2026-REC',
+    section: 'Formulaires',
+    category: 'Formulaires à télécharger',
+    title: 'Formulaire — Fiche préparatoire de réclamation usager (tous profils)',
+    year: '2026',
+    date: 'Mars 2026',
+    format: 'PDF',
+    size: '260 Ko',
+    featured: false,
+    summary:
+      'Récapitulatif imprimable des références exigées selon votre statut (RIB, IF, PPR/CIN, n° pension, raison sociale).',
+    highlights: [
+      'Liste de contrôle des 9 profils usagers TGR',
+      'Rappel des 3 engagements de délai et traçabilité',
+      'Document local de démonstration sans collecte',
+    ],
+  },
+  {
+    id: 'doc-15',
+    ref: 'FORM-2026-2FA',
+    section: 'Formulaires',
+    category: 'Formulaires à télécharger',
+    title: 'Guide pratique E-Services — Activation 2FA, Paiement multi-canal & Vérification QR',
+    year: '2026',
+    date: 'Mai 2026',
+    format: 'PDF',
+    size: '490 Ko',
+    featured: false,
+    summary:
+      'Synthèse bilingue (FR / AR) des parcours publics du portail E-Services : création de compte, 2FA, module 4T et vérification d’attestation.',
+    highlights: [
+      'Activation de la double authentification (2FA)',
+      'Vérification publique d’attestation par QR code',
+      'Repères pour le suivi de virement bancaire',
     ],
   },
 ];
 
+// Les 6 rubriques exactes de la page « Informations pratiques » TGR (Capture 4)
+export const PRACTICAL_TOPICS = [
+  {
+    id: 'depenses',
+    title: 'Dépenses Publiques',
+    summary: 'Paiement des dépenses de l’État, contrôle de régularité et circuits dématérialisés.',
+    items: [
+      'Paiement des dépenses de l’État et délais réglementaires de mandatement',
+      'Pièces justificatives électroniques entre ordonnateurs et comptables publics',
+      'Suivi de l’exécution budgétaire sur les plateformes dédiées',
+    ],
+  },
+  {
+    id: 'impots',
+    title: 'Impôts et taxes',
+    summary: 'Taxe d’habitation, Taxe de services communaux, Taxe professionnelle et amendes.',
+    items: [
+      'Calendrier de règlement de la Taxe d’habitation et de la TSC',
+      'Démarche en cas de non-réception de l’avis d’imposition',
+      'Règlement des amendes transactionnelles forfaitaires (radars fixes) et quittances',
+    ],
+  },
+  {
+    id: 'fonctionnaires',
+    title: 'Fonctionnaires',
+    summary: 'Traitement de la paie, situation administrative et services aux agents publics.',
+    items: [
+      'Consultation des éléments de paie et attestations administratives',
+      'Pièces à préparer (matricule PPR et CIN) pour toute demande de suivi',
+      'Accompagnement des directions RH dans la dématérialisation des dossiers',
+    ],
+  },
+  {
+    id: 'collectivites',
+    title: 'Collectivités locales',
+    summary: 'Finances locales, budgets territoriaux et traitement de la paie sur wadef @ujour.',
+    items: [
+      'Généralisation de la prise en charge de la paie sur le système wadef @ujour',
+      'Publication mensuelle des statistiques des finances locales',
+      'Appui comptable et réglementaire aux communes, provinces et régions',
+    ],
+  },
+  {
+    id: 'banque',
+    title: 'Banque',
+    summary: 'Tenue de comptes bancaires des particuliers et organismes auprès de la TGR.',
+    items: [
+      'Services de banque en ligne et relevés de compte (espace authentifié)',
+      'Renseigner le RIB pour toute demande relative à un compte bancaire TGR',
+      'Opérations courantes au guichet du réseau territorial',
+    ],
+  },
+  {
+    id: 'bons-tresor',
+    title: 'Bons du Trésor',
+    summary: 'Informations publiques sur les émissions et modalités liées aux Bons du Trésor.',
+    items: [
+      'Présentation générale des instruments de financement du Trésor',
+      'Informations pratiques sur les échéances et le suivi administratif',
+      'Orientation vers les publications statistiques et textes officiels',
+    ],
+  },
+];
+
+// Engagements et références exacts de la page « Réclamations en ligne » TGR (Capture 3)
+export const RECLAMATIONS_INFO = {
+  commitments: [
+    'La prise en charge de toutes vos réclamations avec délivrance d’un accusé de réception.',
+    'La réponse systématique à toutes vos réclamations dans les délais requis.',
+    'La garantie de la traçabilité de vos réclamations à chaque étape.',
+  ],
+  profileRequirements: [
+    { profile: 'Client de la banque TGR', requirement: 'Renseigner le RIB' },
+    {
+      profile: 'Collectivité territoriale',
+      requirement: 'Renseigner le nom de la ville de rattachement de la collectivité territoriale',
+    },
+    { profile: 'Contribuable', requirement: 'Renseigner l’identifiant fiscal et le n° de l’article' },
+    {
+      profile: 'Fonctionnaire',
+      requirement: 'Paie ou situation administrative : renseigner le matricule PPR et la CIN',
+    },
+    { profile: 'Ordonnateur', requirement: 'Renseigner le département' },
+    { profile: 'Pensionné', requirement: 'Renseigner le n° de pension' },
+    {
+      profile: 'Titulaire d’une commande publique',
+      requirement: 'Renseigner la raison sociale',
+    },
+    { profile: 'Étudiant', requirement: 'Renseigner le numéro d’étudiant' },
+    { profile: 'Association', requirement: 'Renseigner l’identifiant fiscal' },
+  ],
+};
+
 export const NEWS_ITEMS = [
   {
     id: 'news-1',
-    date: '14 décembre 2026',
+    date: 'Décembre 2026',
     tag: 'Statistiques',
-    title: 'Publication du bulletin de statistiques des finances publiques à fin novembre 2026',
+    title:
+      'La Trésorerie Générale du Royaume publie le bulletin de statistiques des finances publiques à fin novembre 2026',
     excerpt:
-      'Le nouveau bulletin mensuel présente les principaux indicateurs d’exécution budgétaire de l’État et des comptes spéciaux du Trésor (contenu de démonstration).',
-    body: 'Dans le cadre de son calendrier mensuel de transparence budgétaire, la Trésorerie Générale du Royaume met à disposition le bulletin de statistiques des finances publiques à fin novembre 2026. Ce document de démonstration rassemble les grands agrégats de recettes fiscales, de dépenses de fonctionnement et d’investissement afin d’offrir une lecture claire aux chercheurs, citoyens et acteurs institutionnels.',
+      'Une progression des recettes ordinaires de 7,4 % portée par la hausse des impôts directs (+12,9 %) et des droits de douane (+11,1 %).',
+    body: 'Le bulletin mensuel de statistiques des finances publiques à fin novembre 2026 fait ressortir une progression des recettes ordinaires de 7,4 %, provenant de la hausse des impôts directs de 12,9 %, des droits de douane de 11,1 %, des impôts indirects de 5,5 % et des droits d’enregistrement et de timbre de 8,3 %, conjuguée à une baisse des recettes non fiscales de 17,4 % (contenu présenté dans le cadre du prototype).',
     relatedDocId: 'doc-01',
   },
   {
     id: 'news-2',
-    date: '22 mai 2026',
+    date: '18 – 22 mai 2026',
     tag: 'Coopération',
-    title: 'Visite d’une délégation de la République de Côte d’Ivoire consacrée aux finances publiques',
+    title: 'Visite d’une délégation de la République de Côte d’Ivoire à la TGR',
     excerpt:
-      'Échanges techniques autour de la modernisation comptable, de la dématérialisation de la dépense et des téléservices publics.',
-    body: 'Une délégation institutionnelle de la République de Côte d’Ivoire a effectué une visite de travail à Rabat afin de partager les bonnes pratiques en matière de gestion de la trésorerie publique, de recouvrement moderne et de pilotage des systèmes d’information budgétaires (article fictif rédigé pour ce prototype).',
+      'Échanges institutionnels autour de la modernisation comptable, de la dématérialisation de la dépense et des services numériques.',
+    body: 'Une délégation de la République de Côte d’Ivoire a effectué une visite de travail à la Trésorerie Générale du Royaume du 18 au 22 mai 2026 afin de partager les bonnes pratiques en matière de gestion des finances publiques et de modernisation des systèmes d’information.',
   },
   {
     id: 'news-3',
-    date: '02 avril 2026',
+    date: '30 mars – 02 avril 2026',
     tag: 'Coopération',
-    title: 'Rencontre technique avec une délégation de la République du Burundi',
+    title: 'Visite de la délégation de la République du Burundi à la TGR',
     excerpt:
-      'Partage d’expérience sur la comptabilité des collectivités territoriales et le suivi statistique mensuel.',
-    body: 'Les ateliers de travail organisés fin mars et début avril 2026 ont porté sur l’organisation du réseau des comptables publics, la consolidation des finances locales et les outils d’accompagnement des ordonnateurs (article fictif de démonstration).',
+      'Ateliers techniques dédiés à la comptabilité publique, aux finances locales et à la publication statistique mensuelle.',
+    body: 'Du 30 mars au 02 avril 2026, la Trésorerie Générale du Royaume a accueilli une délégation de la République du Burundi pour un programme d’échanges portant sur l’organisation du réseau comptable et le pilotage des finances des collectivités territoriales.',
   },
   {
     id: 'news-4',
-    date: '18 février 2026',
+    date: 'Zoom · Modernisation',
     tag: 'Modernisation',
-    title: 'Généralisation du suivi numérique de la paie des collectivités territoriales',
+    title:
+      'Traitement de la paie du personnel des collectivités territoriales sur le système wadef @ujour',
     excerpt:
-      'Amélioration continue des prestations de traitement et de sécurisation de la paie du personnel territorial.',
-    body: 'En partenariat avec les administrations concernées, le déploiement des outils numériques de gestion de la paie vise à réduire les délais de traitement, fiabiliser les échanges de pièces justificatives et offrir une meilleure traçabilité aux gestionnaires RH (texte de démonstration).',
+      'Dans le cadre de l’amélioration continue des prestations rendues aux partenaires, généralisation de la prise en charge numérique de la paie.',
+    body: 'Dans le cadre de l’amélioration continue des prestations rendues par la Trésorerie Générale du Royaume à ses partenaires, le projet de généralisation de la prise en charge de la paie du personnel de l’ensemble des collectivités territoriales sur le système wadef @ujour vise une gestion plus fluide, fiable et transparente.',
   },
   {
     id: 'news-5',
-    date: '09 janvier 2026',
+    date: 'Zoom · Réglementation',
     tag: 'Réglementation',
-    title: 'Mise à jour des guides pratiques sur la dématérialisation des pièces de dépenses',
+    title:
+      'Dématérialisation des documents et pièces justificatives des dépenses du personnel de l’État et des collectivités',
     excerpt:
-      'De nouvelles fiches synthétiques accompagnent les administrations et fournisseurs dans l’échange électronique.',
-    body: 'Afin de faciliter l’adoption des procédures sans papier, de nouvelles fiches pratiques et modèles documentaires sont mis en ligne dans l’espace Documentation et publications pour orienter les équipes comptables et les entreprises titulaires de marchés.',
-    relatedDocId: 'doc-03',
+      'Limitation durable des échanges papier entre les administrations partenaires et les services de la TGR.',
+    body: 'La dématérialisation des documents et pièces justificatives des dépenses du personnel de l’État et des collectivités territoriales simplifie les circuits de validation, accélère le traitement comptable et renforce la traçabilité des échanges numériques.',
+    relatedDocId: 'doc-06',
   },
 ];
 
@@ -486,42 +891,35 @@ export const FAQ_ITEMS = [
     topic: 'Impôts & taxes locales',
     question: 'Quelles taxes locales peuvent être consultées ou réglées via les services de la TGR ?',
     answer:
-      'Les services dédiés couvrent notamment la taxe d’habitation, la taxe de services communaux, la taxe professionnelle ainsi que certaines amendes transactionnelles forfaitaires (radars fixes). Dans ce prototype non officiel, aucun paiement réel n’est activé.',
+      'Les services couvrent la taxe d’habitation, la taxe de services communaux, la taxe professionnelle ainsi que les amendes transactionnelles forfaitaires (radars fixes). Dans ce prototype non officiel, aucun paiement réel n’est activé.',
   },
   {
     id: 'faq-2',
     topic: 'Avis & quittances',
     question: 'Que faire si je n’ai pas reçu mon avis d’imposition ?',
     answer:
-      'Sur le portail officiel, une rubrique dédiée permet de consulter les références de l’avis ou de s’adresser à la perception territorialement compétente muni des justificatifs d’identité et du numéro d’article.',
+      'Sur le portail officiel, la rubrique « Avis d’imposition non reçu » permet de retrouver vos références fiscales ou de vous orienter vers la perception compétente muni de votre pièce d’identité et du numéro d’article.',
   },
   {
     id: 'faq-3',
-    topic: 'Avis & quittances',
-    question: 'Comment obtenir un justificatif (quittance) après un paiement en ligne ?',
+    topic: 'Réclamations',
+    question: 'Quelles informations préparer avant de déposer une réclamation ?',
     answer:
-      'Après règlement sur la plateforme officielle de télépaiement, un service de téléchargement des quittances permet d’éditer le reçu à l’aide de la référence de paiement.',
+      'Selon votre profil : le RIB (client banque TGR), l’identifiant fiscal et le n° d’article (contribuable), le matricule PPR et la CIN (fonctionnaire), le n° de pension (pensionné) ou la raison sociale (titulaire d’une commande publique).',
   },
   {
     id: 'faq-4',
     topic: 'Téléservices',
-    question: 'Pourquoi les boutons de connexion et de paiement affichent-ils un message de démonstration ?',
+    question: 'Pourquoi la connexion, le paiement et le dépôt de réclamation affichent-ils une note démo ?',
     answer:
-      'Cette interface est un prototype front-end non officiel réalisé dans le cadre d’un exercice interne (Wonderful & Co). Par sécurité et conformément au cahier des charges, aucun parcours d’authentification, de collecte de données ou de paiement réel n’est connecté.',
+      'Cette interface est un prototype front-end non officiel (exercice interne Wonderful & Co). Par sécurité et conformément à la mission, aucune donnée personnelle, aucun identifiant et aucun paiement réel ne sont collectés.',
   },
   {
     id: 'faq-5',
     topic: 'Documentation',
-    question: 'À quelle fréquence sont publiés les bulletins de statistiques des finances publiques ?',
+    question: 'Comment trouver les textes réglementaires ou les bulletins mensuels ?',
     answer:
-      'Les bulletins mensuels de statistiques des finances publiques et des finances locales sont publiés chaque mois. Vous pouvez parcourir et filtrer les documents de démonstration dans la page « Documentation et publications ».',
-  },
-  {
-    id: 'faq-6',
-    topic: 'Collectivités & dépenses',
-    question: 'Où trouver les textes relatifs aux marchés publics et à la commande publique ?',
-    answer:
-      'Les textes réglementaires et synthèses sont regroupés dans la catégorie « Textes réglementaires » de notre catalogue Documentation, et les portails spécialisés (Portail Marocain des Marchés Publics, OMCP, GID) sont recensés dans la section Portails partenaires.',
+      'La page « Documentation et publications » reprend les trois rubriques officielles (Textes législatifs et réglementaires, Publications, Bulletins) avec une recherche instantanée et des filtres par catégorie et par année.',
   },
 ];
 
@@ -560,21 +958,21 @@ export const PARTNER_PORTALS = [
     id: 'iltizam',
     name: 'Charte Iltizam & Déontologie',
     tag: 'Transparence',
-    description: 'Engagements de qualité de service et d’éthique publique.',
+    description: 'Engagements de qualité d’accueil, d’ouverture et d’éthique publique.',
   },
 ];
 
-// Génère un téléchargement local de démonstration (100% client-side, aucune API)
 export function downloadDemoDocument(doc) {
   const content = [
     '====================================================================',
     'TRÉSORERIE GÉNÉRALE DU ROYAUME — PROTOTYPE NON OFFICIEL',
-    'Document de démonstration généré localement (exercice interne)',
+    'Fiche documentaire de démonstration générée localement',
     '====================================================================',
     '',
     `Référence  : ${doc.ref}`,
-    `Titre      : ${doc.title}`,
+    `Rubrique   : ${doc.section}`,
     `Catégorie  : ${doc.category}`,
+    `Titre      : ${doc.title}`,
     `Date       : ${doc.date} (${doc.year})`,
     `Format sim.: ${doc.format} (${doc.size})`,
     '',
@@ -586,7 +984,6 @@ export function downloadDemoDocument(doc) {
     '',
     '--------------------------------------------------------------------',
     'Mention obligatoire : Prototype non officiel - exercice interne.',
-    'Aucune donnée réelle ni fichier officiel n’est hébergé ici.',
   ].join('\n');
 
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });

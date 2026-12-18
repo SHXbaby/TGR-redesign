@@ -1,45 +1,81 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
-  Filter,
   Download,
   Eye,
   RotateCcw,
-  FileText,
   X,
   CheckCircle2,
   ChevronRight,
+  ChevronLeft,
+  SlidersHorizontal,
 } from 'lucide-react';
 import {
   DOCUMENTS,
+  DOCUMENT_SECTIONS,
   DOCUMENT_CATEGORIES,
   DOCUMENT_YEARS,
   downloadDemoDocument,
 } from '../data/tgrData';
+import { AR_DOC_SECTIONS, AR_DOC_CATEGORIES, AR_DOCUMENTS } from '../data/translations';
 
-const FORMATS = ['Tous', 'PDF', 'CSV', 'DOCX'];
+import imgBulletins from '../assets/cards/bulletins.jpg';
+import imgCollectivites from '../assets/cards/collectivites.jpg';
+import imgBonsTresor from '../assets/cards/bons-tresor.jpg';
+import imgServicePaiement from '../assets/cards/service-paiement.jpg';
+import imgMarches from '../assets/cards/subject-marches.jpg';
+import imgBanque from '../assets/cards/subject-banque.jpg';
+import imgFonctionnaires from '../assets/cards/subject-fonctionnaires.jpg';
+import imgReclamations from '../assets/cards/subject-reclamations.jpg';
 
-export default function DocumentationPage() {
+const CATEGORY_IMAGES = {
+  Bulletins: imgBulletins,
+  'Marchés publics': imgMarches,
+  'Collectivités territoriales': imgCollectivites,
+  'Fiscalité et recouvrement': imgServicePaiement,
+  'Comptabilité publique': imgBanque,
+  'Dépenses de personnel': imgFonctionnaires,
+  'Rapports & Loi de Finances': imgBonsTresor,
+  'Brochures, Codes & Guides': imgReclamations,
+  'Formulaires à télécharger': imgReclamations,
+};
+
+const EASE = [0.22, 1, 0.36, 1];
+
+export default function DocumentationPage({ lang = 'fr' }) {
+  const isAr = lang === 'ar';
+  const BreadcrumbIcon = isAr ? ChevronLeft : ChevronRight;
+
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
+  const [section, setSection] = useState(
+    DOCUMENT_SECTIONS.includes(searchParams.get('section'))
+      ? searchParams.get('section')
+      : 'Toutes les sections'
+  );
   const [category, setCategory] = useState(
     DOCUMENT_CATEGORIES.includes(searchParams.get('cat'))
       ? searchParams.get('cat')
       : 'Toutes les catégories'
   );
   const [year, setYear] = useState('Toutes les années');
-  const [format, setFormat] = useState('Tous');
   const [previewDoc, setPreviewDoc] = useState(null);
   const [downloadedId, setDownloadedId] = useState(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Synchronise les paramètres d'URL si l'utilisateur arrive depuis la recherche Accueil
   useEffect(() => {
     const qParam = searchParams.get('q');
     const catParam = searchParams.get('cat');
-    if (qParam !== null) setQuery(qParam);
-    if (catParam && DOCUMENT_CATEGORIES.includes(catParam)) setCategory(catParam);
+    const secParam = searchParams.get('section');
+    setQuery(qParam || '');
+    setCategory(
+      catParam && DOCUMENT_CATEGORIES.includes(catParam) ? catParam : 'Toutes les catégories'
+    );
+    setSection(
+      secParam && DOCUMENT_SECTIONS.includes(secParam) ? secParam : 'Toutes les sections'
+    );
   }, [searchParams]);
 
   useEffect(() => {
@@ -51,381 +87,432 @@ export default function DocumentationPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [previewDoc]);
 
+  const localizedDocs = useMemo(
+    () =>
+      DOCUMENTS.map((doc) => {
+        const ar = AR_DOCUMENTS[doc.id];
+        return {
+          ...doc,
+          displayTitle: isAr && ar ? ar.title : doc.title,
+          displayDate: isAr && ar ? ar.date : doc.date,
+          displaySummary: isAr && ar ? ar.summary : doc.summary,
+          displayHighlights: isAr && ar ? ar.highlights : doc.highlights,
+          displaySection: isAr ? AR_DOC_SECTIONS[doc.section] || doc.section : doc.section,
+          displayCategory: isAr ? AR_DOC_CATEGORIES[doc.category] || doc.category : doc.category,
+        };
+      }),
+    [isAr]
+  );
+
   const filteredDocs = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return DOCUMENTS.filter((doc) => {
-      const matchesCategory =
-        category === 'Toutes les catégories' || doc.category === category;
+    return localizedDocs.filter((doc) => {
+      const matchesSection = section === 'Toutes les sections' || doc.section === section;
+      const matchesCategory = category === 'Toutes les catégories' || doc.category === category;
       const matchesYear = year === 'Toutes les années' || doc.year === year;
-      const matchesFormat = format === 'Tous' || doc.format === format;
       const matchesQuery =
         !normalized ||
         doc.title.toLowerCase().includes(normalized) ||
+        doc.displayTitle.toLowerCase().includes(normalized) ||
         doc.summary.toLowerCase().includes(normalized) ||
+        doc.displaySummary.toLowerCase().includes(normalized) ||
         doc.ref.toLowerCase().includes(normalized) ||
-        doc.category.toLowerCase().includes(normalized);
-      return matchesCategory && matchesYear && matchesFormat && matchesQuery;
+        doc.category.toLowerCase().includes(normalized) ||
+        doc.displayCategory.toLowerCase().includes(normalized) ||
+        doc.section.toLowerCase().includes(normalized);
+      return matchesSection && matchesCategory && matchesYear && matchesQuery;
     });
-  }, [query, category, year, format]);
+  }, [localizedDocs, query, section, category, year]);
 
   const hasActiveFilters =
     query.trim() !== '' ||
+    section !== 'Toutes les sections' ||
     category !== 'Toutes les catégories' ||
-    year !== 'Toutes les années' ||
-    format !== 'Tous';
+    year !== 'Toutes les années';
 
   const resetFilters = () => {
     setQuery('');
+    setSection('Toutes les sections');
     setCategory('Toutes les catégories');
     setYear('Toutes les années');
-    setFormat('Tous');
     setSearchParams({});
   };
 
   const handleDownload = (doc) => {
     downloadDemoDocument(doc);
     setDownloadedId(doc.id);
-    setTimeout(() => setDownloadedId(null), 2500);
+    setTimeout(() => setDownloadedId(null), 2400);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      {/* Fil d'Ariane */}
-      <nav aria-label="Fil d’Ariane" className="flex items-center gap-1.5 text-xs text-[#64707D] mb-4">
-        <Link to="/" className="hover:text-[#0F2537] hover:underline">
-          Accueil
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-semibold text-[#0F2537]" aria-current="page">
-          Documentation et publications
-        </span>
-      </nav>
+    <div className="bg-[#F9FAF9] min-h-screen py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <nav
+          aria-label={isAr ? 'مسار التصفح' : 'Fil d’Ariane'}
+          className="flex items-center gap-1.5 text-xs text-[#666666] mb-5"
+        >
+          <Link to="/" className="hover:text-[#0D4A38] transition-colors">
+            {isAr ? 'الرئيسية' : 'Accueil'}
+          </Link>
+          <BreadcrumbIcon className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="font-semibold text-[#0D4A38]" aria-current="page">
+            {isAr ? 'الوثائق والمنشورات' : 'Documentation et publications'}
+          </span>
+        </nav>
 
-      {/* En-tête de page */}
-      <div className="border-b border-[#DCD9D0] pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#B8532A] mb-1">
-            Catalogue public · Données de démonstration
-          </p>
-          <h1 className="font-editorial text-3xl font-bold text-[#0F2537]">
-            Documentation et publications
-          </h1>
-          <p className="text-sm text-[#52606D] mt-2 max-w-2xl">
-            Consultez et filtrez les bulletins mensuels, textes réglementaires, rapports d’études
-            et guides pratiques. Les fichiers téléchargés sont générés localement à titre de
-            démonstration.
-          </p>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#111111] mb-2">
+              {isAr ? 'المرجع الوثائقي العمومي · فهرس محلي' : 'Référentiel public TGR · Catalogue local'}
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
+              {isAr ? 'الوثائق والمنشورات' : 'Documentation et publications'}
+            </h1>
+            <p className="text-sm text-[#555555] mt-2 max-w-2xl">
+              {isAr
+                ? 'اطلعوا على النصوص التشريعية والتنظيمية، المنشورات الرسمية، النشرات الإحصائية الشهرية والاستمارات القابلة للتحميل.'
+                : 'Retrouvez les textes législatifs et réglementaires, les publications officielles, les bulletins mensuels de statistiques et les formulaires à télécharger.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+            className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-md bg-white text-[#111111] shadow-xs"
+          >
+            <SlidersHorizontal className="w-4 h-4 text-[#0D4A38]" aria-hidden="true" />
+            <span>
+              {mobileFiltersOpen
+                ? isAr
+                  ? 'إخفاء الفلاتر'
+                  : 'Masquer les filtres'
+                : isAr
+                  ? 'تصفية الفهرس'
+                  : 'Filtrer le catalogue'}
+            </span>
+          </button>
+        </motion.div>
+
+        {/* Onglets des rubriques officielles */}
+        <div
+          className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-md shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-8"
+          role="tablist"
+          aria-label={isAr ? 'الأقسام الوثائقية الكبرى' : 'Grandes rubriques documentaires'}
+        >
+          {DOCUMENT_SECTIONS.map((sec) => {
+            const active = section === sec;
+            return (
+              <button
+                key={sec}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSection(sec)}
+                className={`relative px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors ${
+                  active ? 'text-white' : 'text-[#111111] hover:text-[#0D4A38]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="doc-section-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 bg-[#0D4A38] rounded-md"
+                  />
+                )}
+                <span className="relative z-10">
+                  {isAr ? AR_DOC_SECTIONS[sec] || sec : sec}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileFiltersOpen((v) => !v)}
-          className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded border border-[#DCD9D0] bg-white text-[#0F2537]"
-        >
-          <Filter className="w-4 h-4" aria-hidden="true" />
-          <span>{mobileFiltersOpen ? 'Masquer les filtres' : 'Afficher les filtres'}</span>
-        </button>
-      </div>
-
-      {/* Mise en page signature Proposition 1 : Sidebar de filtres fixe à gauche + Liste structurée */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* SIDEBAR DE FILTRES */}
-        <aside
-          aria-label="Filtres du catalogue documentaire"
-          className={`lg:col-span-4 xl:col-span-3 bg-white border border-[#DCD9D0] rounded p-5 space-y-6 lg:sticky lg:top-28 ${
-            mobileFiltersOpen ? 'block' : 'hidden lg:block'
-          }`}
-        >
-          <div className="flex items-center justify-between border-b border-[#ECEAE4] pb-3">
-            <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-[#0F2537] flex items-center gap-2">
-              <Filter className="w-3.5 h-3.5 text-[#B8532A]" aria-hidden="true" />
-              <span>Affiner la recherche</span>
-            </h2>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#B8532A] hover:underline"
-              >
-                <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                Réinitialiser
-              </button>
-            )}
-          </div>
-
-          {/* Mot-clé */}
-          <div>
-            <label htmlFor="doc-search" className="block text-xs font-semibold text-[#0F2537] mb-1.5">
-              Mot-clé ou référence
-            </label>
-            <div className="relative">
-              <Search
-                className="w-4 h-4 text-[#64707D] absolute left-3 top-1/2 -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                id="doc-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ex. BSFP, taxe, marchés..."
-                className="w-full pl-9 pr-3 py-2 text-sm rounded border border-[#CFCBC2] bg-[#FAF9F6] text-[#17202A] focus:bg-white focus:border-[#0F2537] focus:outline-none focus:ring-2 focus:ring-[#B8532A]/30"
-              />
-            </div>
-          </div>
-
-          {/* Catégorie */}
-          <fieldset>
-            <legend className="text-xs font-semibold text-[#0F2537] mb-2">Catégorie</legend>
-            <div className="space-y-1">
-              {DOCUMENT_CATEGORIES.map((cat) => {
-                const active = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setCategory(cat)}
-                    aria-pressed={active}
-                    className={`w-full text-left px-3 py-2 text-xs rounded transition-colors flex items-center justify-between ${
-                      active
-                        ? 'bg-[#0F2537] text-white font-semibold'
-                        : 'text-[#364152] hover:bg-[#FAF9F6]'
-                    }`}
-                  >
-                    <span>{cat}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          {/* Année */}
-          <div>
-            <label htmlFor="doc-year" className="block text-xs font-semibold text-[#0F2537] mb-1.5">
-              Année de publication
-            </label>
-            <select
-              id="doc-year"
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded border border-[#CFCBC2] bg-[#FAF9F6] text-[#17202A] focus:bg-white focus:border-[#0F2537] focus:outline-none"
-            >
-              {DOCUMENT_YEARS.map((yr) => (
-                <option key={yr} value={yr}>
-                  {yr}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Format */}
-          <fieldset>
-            <legend className="text-xs font-semibold text-[#0F2537] mb-2">Format</legend>
-            <div className="grid grid-cols-4 gap-1.5">
-              {FORMATS.map((fmt) => {
-                const active = format === fmt;
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => setFormat(fmt)}
-                    aria-pressed={active}
-                    className={`py-1.5 text-xs font-semibold rounded border transition-colors ${
-                      active
-                        ? 'bg-[#B8532A] text-white border-[#B8532A]'
-                        : 'bg-[#FAF9F6] text-[#364152] border-[#DCD9D0] hover:border-[#0F2537]'
-                    }`}
-                  >
-                    {fmt}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-        </aside>
-
-        {/* LISTE ÉDITORIALE DES DOCUMENTS */}
-        <div className="lg:col-span-8 xl:col-span-9 space-y-4">
-          {/* Barre de résultats */}
-          <div className="bg-white border border-[#DCD9D0] rounded px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-[#364152]">
-              <strong className="text-[#0F2537]">{filteredDocs.length}</strong>{' '}
-              {filteredDocs.length > 1 ? 'documents trouvés' : 'document trouvé'} sur{' '}
-              {DOCUMENTS.length}
-            </p>
-            {hasActiveFilters && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {category !== 'Toutes les catégories' && (
-                  <span className="px-2 py-0.5 rounded bg-[#F1F4F7] text-[#0F2537] font-medium">
-                    {category}
-                  </span>
-                )}
-                {year !== 'Toutes les années' && (
-                  <span className="px-2 py-0.5 rounded bg-[#F1F4F7] text-[#0F2537] font-medium">
-                    Année {year}
-                  </span>
-                )}
-                {format !== 'Tous' && (
-                  <span className="px-2 py-0.5 rounded bg-[#FDF2EC] text-[#B8532A] font-medium">
-                    {format}
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-
-          {filteredDocs.length === 0 ? (
-            <div className="bg-white border border-[#DCD9D0] rounded p-10 text-center">
-              <FileText className="w-8 h-8 text-[#8C96A0] mx-auto mb-3" aria-hidden="true" />
-              <h2 className="font-editorial text-lg font-bold text-[#0F2537]">
-                Aucun document ne correspond à vos critères
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Sidebar de filtres */}
+          <aside
+            aria-label={isAr ? 'فلاتر الفهرس' : 'Filtres du catalogue'}
+            className={`lg:col-span-4 xl:col-span-3 surface-card rounded-md p-6 space-y-6 lg:sticky lg:top-8 ${
+              mobileFiltersOpen ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#0D4A38]">
+                {isAr ? 'تصفية النتائج' : 'Affiner'}
               </h2>
-              <p className="text-sm text-[#52606D] mt-1">
-                Essayez d’élargir l’année ou de réinitialiser les filtres sélectionnés.
-              </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-4 px-4 py-2 text-sm font-semibold rounded bg-[#0F2537] text-white hover:bg-[#193A55]"
-              >
-                Afficher tous les documents
-              </button>
-            </div>
-          ) : (
-            <div className="bg-white border border-[#DCD9D0] rounded divide-y divide-[#ECEAE4]">
-              {filteredDocs.map((doc) => (
-                <article
-                  key={doc.id}
-                  className="p-5 hover:bg-[#FAF9F6] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#C59638] hover:text-[#0D4A38] transition-colors"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs mb-1.5">
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F1F4F7] text-[#0F2537] font-semibold">
-                        {doc.ref}
-                      </span>
-                      <span className="font-semibold text-[#B8532A]">{doc.category}</span>
-                      <span className="text-[#8C96A0]" aria-hidden="true">
-                        ·
-                      </span>
-                      <span className="text-[#64707D]">{doc.date}</span>
-                      <span className="px-1.5 py-0.5 rounded border border-[#DCD9D0] bg-white text-[11px] font-semibold text-[#364152]">
-                        {doc.format} · {doc.size}
-                      </span>
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  {isAr ? 'إعادة الضبط' : 'Réinitialiser'}
+                </button>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="doc-search" className="block text-xs font-bold text-[#111111] mb-2">
+                {isAr ? 'كلمة مفتاحية أو مرجع' : 'Mot-clé ou référence'}
+              </label>
+              <div className="relative">
+                <Search
+                  className="w-4 h-4 text-[#0D4A38] absolute start-3.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <input
+                  id="doc-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={
+                    isAr ? 'صفقات، نشرة، محاسبة، استمارة...' : 'Marchés, BSFP, comptabilité...'
+                  }
+                  className="w-full ps-10 pe-3 py-2.5 text-sm rounded-md bg-[#F7F8F7] text-[#111111] placeholder-[#737373] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D4A38]"
+                />
+              </div>
+            </div>
+
+            <fieldset>
+              <legend className="text-xs font-bold text-[#111111] mb-2">
+                {isAr ? 'التصنيف الموضوعاتي' : 'Thématique'}
+              </legend>
+              <div className="space-y-1">
+                {DOCUMENT_CATEGORIES.map((cat) => {
+                  const active = category === cat;
+                  return (
+                    <motion.button
+                      key={cat}
+                      type="button"
+                      whileHover={{ x: isAr ? -3 : 3 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setCategory(cat)}
+                      aria-pressed={active}
+                      className={`w-full ${
+                        isAr ? 'text-right' : 'text-left'
+                      } px-3.5 py-2 text-xs font-semibold rounded-md transition-colors ${
+                        active
+                          ? 'bg-[#0D4A38] text-white'
+                          : 'text-[#111111] hover:bg-[#F5F6F5] hover:text-[#0D4A38]'
+                      }`}
+                    >
+                      {isAr ? AR_DOC_CATEGORIES[cat] || cat : cat}
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <div>
+              <label htmlFor="doc-year" className="block text-xs font-bold text-[#111111] mb-2">
+                {isAr ? 'السنة' : 'Année'}
+              </label>
+              <select
+                id="doc-year"
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm rounded-md bg-[#F7F8F7] text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D4A38]"
+              >
+                {DOCUMENT_YEARS.map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr === 'Toutes les années' && isAr ? 'جميع السنوات' : yr}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </aside>
+
+          {/* Résultats */}
+          <div className="lg:col-span-8 xl:col-span-9 space-y-5">
+            <div className="text-xs text-[#555555]">
+              <strong className="text-[#0D4A38] text-sm">{filteredDocs.length}</strong>{' '}
+              {isAr
+                ? 'وثيقة متاحة'
+                : filteredDocs.length > 1
+                  ? 'documents disponibles'
+                  : 'document disponible'}
+            </div>
+
+            {filteredDocs.length === 0 ? (
+              <div className="surface-card rounded-md p-12 text-center">
+                <h2 className="text-lg font-bold text-[#111111]">
+                  {isAr ? 'لم يتم العثور على أي وثيقة' : 'Aucun document trouvé'}
+                </h2>
+                <p className="text-sm text-[#555555] mt-1">
+                  {isAr
+                    ? 'عدّلوا معايير التصفية أو أعيدوا ضبط البحث.'
+                    : 'Modifiez vos filtres ou réinitialisez la recherche.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-5 px-5 py-2.5 text-xs font-bold rounded-md bg-[#0D4A38] text-white hover:bg-[#083225]"
+                >
+                  {isAr ? 'عرض جميع الوثائق' : 'Afficher tout le catalogue'}
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {filteredDocs.map((doc, idx) => (
+                  <motion.article
+                    key={doc.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.25), ease: EASE }}
+                    whileHover={{ y: -4 }}
+                    className="surface-card gold-shimmer rounded-md overflow-hidden flex flex-col sm:flex-row group"
+                  >
+                    <div className="sm:w-44 h-36 sm:h-auto shrink-0 overflow-hidden bg-[#EFEFEF]">
+                      <img
+                        src={CATEGORY_IMAGES[doc.category] || imgBulletins}
+                        alt={doc.displayCategory}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      />
                     </div>
 
-                    <h2 className="font-editorial text-lg font-bold text-[#0F2537] leading-snug">
-                      {doc.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-[#52606D] mt-1.5 leading-relaxed">
-                      {doc.summary}
-                    </p>
-                  </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-1.5">
+                          <span className="text-[#111111] uppercase tracking-wider">
+                            {doc.displaySection}
+                          </span>
+                          <span className="text-[#737373] font-medium">
+                            · {doc.displayCategory} · {doc.displayDate}
+                          </span>
+                        </div>
+                        <h2 className="text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#0D4A38] transition-colors leading-snug">
+                          {doc.displayTitle}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[#555555] mt-1.5 leading-relaxed">
+                          {doc.displaySummary}
+                        </p>
+                      </div>
 
-                  <div className="flex sm:flex-row md:flex-col gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewDoc(doc)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded border border-[#0F2537] text-[#0F2537] hover:bg-[#0F2537] hover:text-white transition-colors"
-                    >
-                      <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Aperçu</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDownload(doc)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded bg-[#B8532A] text-white hover:bg-[#9C431E] transition-colors"
-                    >
-                      {downloadedId === doc.id ? (
-                        <>
-                          <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Téléchargé</span>
-                        </>
-                      ) : (
-                        <>
-                          <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Télécharger</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => setPreviewDoc(doc)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-md bg-[#F5F6F5] text-[#111111] hover:bg-[#0D4A38] hover:text-white transition-colors"
+                        >
+                          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isAr ? 'معاينة' : 'Aperçu'}</span>
+                        </motion.button>
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => handleDownload(doc)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-md bg-[#0D4A38] text-white hover:bg-[#083225] transition-colors"
+                        >
+                          {downloadedId === doc.id ? (
+                            <>
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#E5C784]" aria-hidden="true" />
+                              <span>{isAr ? 'تم التحميل' : 'Téléchargé'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Download className="w-3.5 h-3.5 text-[#E5C784]" aria-hidden="true" />
+                              <span>{isAr ? 'تحميل (تجريبي)' : 'Télécharger (démo)'}</span>
+                            </>
+                          )}
+                        </motion.button>
+                      </div>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* MODALE D'APERÇU DOCUMENTAIRE */}
-      {previewDoc && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2537]/60"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="preview-doc-title"
-          onClick={() => setPreviewDoc(null)}
-        >
-          <div
-            className="w-full max-w-xl bg-white border border-[#DCD9D0] rounded shadow-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+      {/* Modale d'aperçu */}
+      <AnimatePresence>
+        {previewDoc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111111]/55 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="preview-doc-title"
+            onClick={() => setPreviewDoc(null)}
           >
-            <div className="px-6 py-4 bg-[#0F2537] text-white flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-mono text-[#F5D799]">
-                  {previewDoc.ref} · {previewDoc.category} · {previewDoc.date}
+            <motion.div
+              dir={isAr ? 'rtl' : 'ltr'}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              className="w-full max-w-xl bg-white rounded-md shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-6 py-5 bg-[#0D4A38] text-white flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#E5C784]">
+                    {previewDoc.ref} · {previewDoc.displaySection} · {previewDoc.displayDate}
+                  </p>
+                  <h2 id="preview-doc-title" className="text-lg font-bold mt-1">
+                    {previewDoc.displayTitle}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDoc(null)}
+                  aria-label={isAr ? 'إغلاق المعاينة' : 'Fermer l’aperçu'}
+                  className="p-1.5 rounded-md text-white/80 hover:text-white hover:bg-white/10"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-6 space-y-5">
+                <p className="text-sm text-[#3A3A3A] leading-relaxed">
+                  {previewDoc.displaySummary}
                 </p>
-                <h2 id="preview-doc-title" className="font-editorial text-lg font-bold mt-1">
-                  {previewDoc.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewDoc(null)}
-                aria-label="Fermer l’aperçu"
-                className="p-1 rounded text-slate-300 hover:text-white hover:bg-slate-800"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+                <div className="p-4 rounded-md bg-[#F8F9F8]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D4A38] mb-2">
+                    {isAr ? 'أهم مضامين الوثيقة (تجريبي)' : 'Points clés du document (démo)'}
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#111111] list-disc ps-5">
+                    {previewDoc.displayHighlights.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
 
-            <div className="p-6 space-y-4">
-              <p className="text-sm text-[#364152] leading-relaxed">{previewDoc.summary}</p>
-              <div className="p-4 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
-                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#0F2537] mb-2">
-                  Points clés du document (démo)
-                </h3>
-                <ul className="space-y-1.5 text-sm text-[#364152] list-disc pl-5">
-                  {previewDoc.highlights.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[#64707D]">
-                  Format simulé : {previewDoc.format} ({previewDoc.size})
-                </span>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setPreviewDoc(null)}
-                    className="px-3.5 py-2 text-xs font-semibold rounded border border-[#DCD9D0] text-[#364152] hover:bg-[#FAF9F6]"
+                    className="px-4 py-2 text-xs font-bold rounded-md text-[#111111] hover:bg-[#F5F6F5]"
                   >
-                    Fermer
+                    {isAr ? 'إغلاق' : 'Fermer'}
                   </button>
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => handleDownload(previewDoc)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[#B8532A] text-white hover:bg-[#9C431E]"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold rounded-md bg-[#0D4A38] text-white hover:bg-[#083225]"
                   >
-                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Télécharger la fiche démo</span>
-                  </button>
+                    <Download className="w-3.5 h-3.5 text-[#E5C784]" aria-hidden="true" />
+                    <span>{isAr ? 'تحميل البطاقة التجريبية' : 'Télécharger la fiche démo'}</span>
+                  </motion.button>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
